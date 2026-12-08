@@ -1,0 +1,475 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Z-Telecom | Agent Console</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">Z</div>
+            <div>
+                <h2>Z-telecom</h2>
+                <small>Agent Console</small>
+            </div>
+        </div>
+
+        <div class="menu-label">WORKSPACE</div>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active">
+                <span>▦</span> Dashboard
+            </a>
+            <a href="#customers" class="nav-link">
+                <span>♙</span> Customers
+            </a>
+            <a href="#usage" class="nav-link">
+                <span>◉</span> Usage Details
+            </a>
+            <a href="#requests" class="nav-link">
+                <span>▤</span> Service Requests
+            </a>
+            <a href="#complaints" class="nav-link">
+                <span>◷</span> Complaint History
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="support-card">
+                <div class="support-icon">✦</div>
+                <h4>Need assistance?</h4>
+                <p>Contact your admin team for support.</p>
+            </div>
+
+            <div class="agent-profile">
+                <div class="avatar">AK</div>
+                <div>
+                    <strong>Arun Kumar</strong>
+                    <small>Support Agent</small>
+                </div>
+                <span class="online-dot"></span>
+            </div>
+        </div>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div>
+                <h2>Agent Dashboard</h2>
+                <p>Welcome back, Arun! Here's your workspace overview.</p>
+            </div>
+
+            <div class="top-actions">
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input type="text" id="globalSearch"
+                        placeholder="Search customer or ticket...">
+                </div>
+                <button class="notification">♧</button>
+                <div class="top-avatar">AK</div>
+            </div>
+        </header>
+
+
+        <!-- DASHBOARD -->
+        <section id="dashboard">
+
+            <div class="welcome-banner">
+                <div>
+                    <span class="banner-tag">CUSTOMER SUPPORT CENTER</span>
+                    <h1>Deliver better customer experiences.</h1>
+                    <p>Manage accounts, monitor usage and resolve customer issues.</p>
+                </div>
+                <div class="banner-art">✦</div>
+            </div>
+
+
+            <!-- STAT CARDS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Customers</span>
+                        <div class="stat-icon purple">♙</div>
+                    </div>
+                    <h2>2,458</h2>
+                    <small class="positive">↑ 12.5% <span>vs last month</span></small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Open Requests</span>
+                        <div class="stat-icon blue">▤</div>
+                    </div>
+                    <h2 id="openCount">24</h2>
+                    <small class="warning-text">Needs attention</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Resolved Tickets</span>
+                        <div class="stat-icon green">✓</div>
+                    </div>
+                    <h2>186</h2>
+                    <small class="positive">↑ 8.2% <span>this month</span></small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Pending Complaints</span>
+                        <div class="stat-icon pink">!</div>
+                    </div>
+                    <h2>08</h2>
+                    <small class="warning-text">Requires follow-up</small>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- CUSTOMER DETAILS -->
+        <section id="customers" class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Customer Details</h2>
+                    <p>View and manage customer account information.</p>
+                </div>
+                <span class="live-badge">● Active Account</span>
+            </div>
+
+            <div class="customer-card">
+
+                <div class="customer-info">
+                    <div class="customer-avatar">RK</div>
+                    <div>
+                        <h3>Rahul Kumar</h3>
+                        <p>Customer ID: <strong>CUS10245</strong></p>
+                        <span class="customer-status">Prepaid Customer</span>
+                    </div>
+                </div>
+
+                <div class="customer-details-grid">
+                    <div>
+                        <small>Mobile Number</small>
+                        <strong>+91 98765 43210</strong>
+                    </div>
+                    <div>
+                        <small>Email Address</small>
+                        <strong>rahul@example.com</strong>
+                    </div>
+                    <div>
+                        <small>Account Type</small>
+                        <strong>Prepaid 5G</strong>
+                    </div>
+                    <div>
+                        <small>Current Plan</small>
+                        <strong>Unlimited 399</strong>
+                    </div>
+                    <div>
+                        <small>Account Status</small>
+                        <strong class="active-text">Active</strong>
+                    </div>
+                    <div>
+                        <small>Member Since</small>
+                        <strong>12 March 2025</strong>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- USAGE DETAILS -->
+        <section id="usage" class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Usage Details</h2>
+                    <p>Monitor customer data consumption and balance.</p>
+                </div>
+                <span class="period-label">Current Cycle</span>
+            </div>
+
+            <div class="usage-grid">
+
+                <div class="usage-card">
+                    <div class="usage-header">
+                        <div class="usage-icon purple">◉</div>
+                        <span>Internet Data</span>
+                    </div>
+                    <h2>68.5 <small>GB</small></h2>
+                    <p>Used out of 100 GB</p>
+                    <div class="progress-track">
+                        <div class="progress-fill purple-fill" style="width:68.5%"></div>
+                    </div>
+                    <small class="usage-footer">31.5 GB remaining</small>
+                </div>
+
+                <div class="usage-card">
+                    <div class="usage-header">
+                        <div class="usage-icon pink">◷</div>
+                        <span>Call Usage</span>
+                    </div>
+                    <h2>420 <small>min</small></h2>
+                    <p>Used out of 600 min</p>
+                    <div class="progress-track">
+                        <div class="progress-fill pink-fill" style="width:70%"></div>
+                    </div>
+                    <small class="usage-footer">180 minutes remaining</small>
+                </div>
+
+                <div class="usage-card">
+                    <div class="usage-header">
+                        <div class="usage-icon green">₹</div>
+                        <span>Available Balance</span>
+                    </div>
+                    <h2 id="balance">₹250</h2>
+                    <p>Current prepaid balance</p>
+                    <div class="balance-note">Account is in good standing</div>
+                    <small class="usage-footer">Last recharge: 20 Nov 2026</small>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SERVICE REQUESTS -->
+        <section id="requests" class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Service Requests</h2>
+                    <p>Track and manage customer service requests.</p>
+                </div>
+
+                <select id="statusFilter" class="filter-select">
+                    <option value="all">All Requests</option>
+                    <option value="Pending">Pending</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Resolved">Resolved</option>
+                </select>
+            </div>
+
+            <div class="table-card">
+                <div class="table-header">
+                    <h3>Recent Requests</h3>
+                    <span>4 records</span>
+                </div>
+
+                <div class="table-scroll">
+                    <table id="requestTable">
+                        <thead>
+                            <tr>
+                                <th>Ticket ID</th>
+                                <th>Customer</th>
+                                <th>Request Type</th>
+                                <th>Date</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>#SR1001</td>
+                                <td>Rahul Kumar</td>
+                                <td>Network Issue</td>
+                                <td>08 Dec 2026</td>
+                                <td><span class="priority high">High</span></td>
+                                <td>
+                                    <select class="status-select" aria-label="Status for SR1001">
+                                        <option>Pending</option>
+                                        <option>In Progress</option>
+                                        <option>Resolved</option>
+                                    </select>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>#SR1002</td>
+                                <td>Priya Sharma</td>
+                                <td>Billing Issue</td>
+                                <td>07 Dec 2026</td>
+                                <td><span class="priority medium">Medium</span></td>
+                                <td>
+                                    <select class="status-select" aria-label="Status for SR1002">
+                                        <option>Pending</option>
+                                        <option selected>In Progress</option>
+                                        <option>Resolved</option>
+                                    </select>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>#SR1003</td>
+                                <td>Arjun Raj</td>
+                                <td>Data Problem</td>
+                                <td>06 Dec 2026</td>
+                                <td><span class="priority low">Low</span></td>
+                                <td>
+                                    <select class="status-select" aria-label="Status for SR1003">
+                                        <option>Pending</option>
+                                        <option>In Progress</option>
+                                        <option selected>Resolved</option>
+                                    </select>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>#SR1004</td>
+                                <td>Meena Devi</td>
+                                <td>SIM Replacement</td>
+                                <td>05 Dec 2026</td>
+                                <td><span class="priority high">High</span></td>
+                                <td>
+                                    <select class="status-select" aria-label="Status for SR1004">
+                                        <option selected>Pending</option>
+                                        <option>In Progress</option>
+                                        <option>Resolved</option>
+                                    </select>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- COMPLAINT HISTORY -->
+        <section id="complaints" class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Complaint History</h2>
+                    <p>Review previous complaints and their resolutions.</p>
+                </div>
+            </div>
+
+            <div class="complaint-card">
+
+                <div class="complaint-item">
+                    <div class="timeline-dot resolved-dot"></div>
+                    <div class="complaint-content">
+                        <div class="complaint-top">
+                            <strong>Network connectivity issue</strong>
+                            <span class="status resolved">Resolved</span>
+                        </div>
+                        <p>Ticket #CMP2041 · Rahul Kumar</p>
+                        <small>Resolved on 02 Dec 2026</small>
+                    </div>
+                </div>
+
+                <div class="complaint-item">
+                    <div class="timeline-dot pending-dot"></div>
+                    <div class="complaint-content">
+                        <div class="complaint-top">
+                            <strong>Incorrect billing amount</strong>
+                            <span class="status pending">Pending</span>
+                        </div>
+                        <p>Ticket #CMP2042 · Priya Sharma</p>
+                        <small>Submitted on 04 Dec 2026</small>
+                    </div>
+                </div>
+
+                <div class="complaint-item">
+                    <div class="timeline-dot progress-dot"></div>
+                    <div class="complaint-content">
+                        <div class="complaint-top">
+                            <strong>Slow internet speed</strong>
+                            <span class="status progress">In Progress</span>
+                        </div>
+                        <p>Ticket #CMP2043 · Arjun Raj</p>
+                        <small>Submitted on 06 Dec 2026</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- GOODWILL CREDIT -->
+        <section class="content-section goodwill-section">
+
+            <div class="goodwill-card">
+                <div class="goodwill-info">
+                    <div class="goodwill-icon">₹</div>
+                    <div>
+                        <h2>Goodwill Credit</h2>
+                        <p>Offer a courtesy credit to customers for service inconvenience.</p>
+                    </div>
+                </div>
+
+                <button class="credit-button" id="openCredit">
+                    + Issue Goodwill Credit
+                </button>
+            </div>
+
+        </section>
+
+
+        <footer>
+            <p>© 2026 Z-telecom. Agent Management Console.</p>
+            <span>Made for better customer experiences ✦</span>
+        </footer>
+
+    </main>
+</div>
+
+
+<!-- GOODWILL MODAL -->
+<div class="modal-overlay" id="creditModal">
+    <div class="modal">
+        <button class="close-modal" id="closeCredit">×</button>
+
+        <div class="modal-icon">₹</div>
+        <h2>Issue Goodwill Credit</h2>
+        <p>Provide a courtesy credit to the selected customer.</p>
+
+        <form id="creditForm">
+
+            <label>Customer</label>
+            <input type="text" value="Rahul Kumar (CUS10245)" readonly>
+
+            <label>Credit Amount (₹)</label>
+            <input type="number" id="creditAmount"
+                placeholder="Enter amount" min="1" max="500" required>
+
+            <label>Reason for Credit</label>
+            <select id="creditReason" required>
+                <option value="">Select reason</option>
+                <option>Network interruption</option>
+                <option>Billing inconvenience</option>
+                <option>Service disruption</option>
+                <option>Customer satisfaction</option>
+            </select>
+
+            <button type="submit" class="submit-credit">
+                Confirm Credit
+            </button>
+        </form>
+    </div>
+</div>
+
+
+<!-- TOAST MESSAGE -->
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
