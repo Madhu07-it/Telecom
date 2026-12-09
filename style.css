@@ -890,13 +890,7 @@ footer {
 
     .brand > div:last-child,
     .menu-label,
-    .nav-link:not(.active) {
-        font-size: 0;
-    }
-
-    .brand h2, .brand small,
-    .sidebar-bottom,
-    .nav-link:not(.active) {
+    .sidebar-bottom {
         display: none;
     }
 

@@ -1,355 +1,763 @@
 
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Product Admin Console</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Z-Telecom | Product Admin</title>
 
     <style>
-        body {
-            background: #f4f6f9;
+        :root {
+            --primary: #7E7CF3;
+            --primary-dark: #6866DB;
+            --primary-light: #F0EFFF;
+            --background: #F7F7FC;
+            --surface: #FFFFFF;
+            --text: #25243A;
+            --muted: #77768F;
+            --border: #E8E7F2;
+            --success: #16A36A;
+            --danger: #E05260;
+            --shadow: 0 5px 20px rgba(45, 43, 90, 0.07);
+        }
+
+        * {
+            box-sizing: border-box;
             font-family: Arial, sans-serif;
         }
 
-        .header {
-            background: #172554;
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+        }
+
+        header {
+            background: linear-gradient(120deg, #7775EE, #9694FA);
             color: white;
-            padding: 22px;
+            padding: 25px 35px;
+            box-shadow: 0 4px 15px rgba(126, 124, 243, 0.18);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .brand-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: rgba(255,255,255,0.2);
+            display: grid;
+            place-items: center;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 23px;
+        }
+
+        header p {
+            margin: 5px 0 0;
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .admin-label {
+            background: rgba(255,255,255,0.18);
+            padding: 9px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 22px;
+        }
+
+        .page-heading {
             margin-bottom: 25px;
+        }
+
+        .page-heading h2 {
+            margin: 0 0 7px;
+            font-size: 23px;
+            color: var(--text);
+        }
+
+        .page-heading p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
         }
 
         .card {
-            border: none;
-            border-radius: 12px;
-            box-shadow: 0 2px 10px #00000012;
+            background: var(--surface);
+            padding: 25px;
             margin-bottom: 25px;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
         }
 
-        .btn-primary {
-            background: #1d4ed8;
+        .card-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 22px;
         }
 
-        h4 {
-            color: #172554;
+        .card-icon {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: var(--primary-light);
+            font-size: 20px;
+        }
+
+        h2 {
+            color: var(--text);
+            margin: 0;
+            font-size: 19px;
+        }
+
+        .card-heading p {
+            margin: 5px 0 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0 20px;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            color: #55546D;
+            margin-bottom: 7px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px 13px;
+            margin: 0 0 8px;
+            border: 1px solid #DEDEEA;
+            border-radius: 8px;
+            background: #FCFCFF;
+            color: var(--text);
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(126, 124, 243, 0.12);
+            background: white;
+        }
+
+        textarea {
+            min-height: 85px;
+            resize: vertical;
+        }
+
+        button {
+            padding: 11px 18px;
+            border: none;
+            border-radius: 8px;
+            background: var(--primary);
+            color: white;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            margin: 4px 5px 4px 0;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .edit {
+            background: #16A36A;
+        }
+
+        .edit:hover {
+            background: #128354;
+        }
+
+        .delete {
+            background: var(--danger);
+        }
+
+        .delete:hover {
+            background: #C94050;
+        }
+
+        .clear {
+            background: #85849A;
+        }
+
+        .clear:hover {
+            background: #68677C;
+        }
+
+        .refresh-btn {
+            margin-bottom: 12px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+            background: white;
+        }
+
+        th, td {
+            padding: 14px 13px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+        }
+
+        th {
+            background: var(--primary-light);
+            color: #5552B5;
+            font-weight: bold;
+        }
+
+        td {
+            color: #55546D;
+        }
+
+        tbody tr:hover {
+            background: #FAFAFF;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .message {
+            font-weight: bold;
+            font-size: 13px;
+            margin-top: 12px;
+            color: var(--success);
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        @media (max-width: 650px) {
+            header {
+                padding: 20px;
+            }
+
+            .header-content {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .container {
+                padding: 0 13px;
+                margin-top: 20px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .page-heading h2 {
+                font-size: 20px;
+            }
+
+            button {
+                padding: 10px 13px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-<div class="header">
-    <h2>Product Admin Console</h2>
-    <p class="mb-0">Manage Mobile Plans and Add-ons</p>
-</div>
+<header>
+    <div class="header-content">
+        <div class="brand">
+            <div class="brand-icon">T</div>
+            <div>
+                <h1>Z-Telecom</h1>
+                <p>Product Admin Console</p>
+            </div>
+        </div>
+        <div class="admin-label">⚙ Product Management</div>
+    </div>
+</header>
 
 <div class="container">
 
-    <!-- MOBILE PLANS -->
-    <div class="card p-4">
-        <h4>Mobile Plans</h4>
+    <div class="page-heading">
+        <h2>Product Management</h2>
+        <p>Create, update and manage mobile plans and add-on services.</p>
+    </div>
 
-        <form id="planForm">
-            <input type="hidden" id="planId">
+    <!-- ADD / UPDATE PLAN -->
+    <div class="card">
+        <div class="card-heading">
+            <div class="card-icon">📦</div>
+            <div>
+                <h2>Add / Update Mobile Plan</h2>
+                <p>Enter the plan details below.</p>
+            </div>
+        </div>
 
-            <div class="row">
-                <div class="col-md-6 mb-3">
-                    <label>Plan Name</label>
-                    <input type="text" id="planName" class="form-control" required>
-                </div>
+        <input type="hidden" id="planId">
 
-                <div class="col-md-6 mb-3">
-                    <label>Price (₹)</label>
-                    <input type="number" id="planPrice" class="form-control" min="0" step="0.01" required>
-                </div>
-
-                <div class="col-md-6 mb-3">
-                    <label>Data Limit (GB)</label>
-                    <input type="number" id="planData" class="form-control" min="0" step="0.1" required>
-                </div>
-
-                <div class="col-md-6 mb-3">
-                    <label>Validity (Days)</label>
-                    <input type="number" id="planValidity" class="form-control" min="1" required>
-                </div>
-
-                <div class="col-12 mb-3">
-                    <label>Description</label>
-                    <textarea id="planDescription" class="form-control"></textarea>
-                </div>
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Plan Name</label>
+                <input id="planName" placeholder="Enter plan name">
             </div>
 
-            <button type="submit" class="btn btn-primary">Save Plan</button>
-            <button type="button" class="btn btn-secondary" onclick="resetPlanForm()">Clear</button>
-        </form>
+            <div class="form-group">
+                <label>Price (₹)</label>
+                <input id="planPrice" type="number" min="0" placeholder="Enter price">
+            </div>
 
-        <hr>
+            <div class="form-group full">
+                <label>Description</label>
+                <textarea id="planDescription" placeholder="Enter description"></textarea>
+            </div>
 
-        <h5>Available Plans</h5>
-        <div class="table-responsive">
-            <table class="table table-bordered table-striped">
+            <div class="form-group">
+                <label>Data Limit (GB)</label>
+                <input id="planData" type="number" min="0" placeholder="Enter data limit">
+            </div>
+
+            <div class="form-group">
+                <label>Validity (Days)</label>
+                <input id="planValidity" type="number" min="1" placeholder="Enter validity">
+            </div>
+        </div>
+
+        <button onclick="savePlan()">Save Plan</button>
+        <button class="clear" onclick="clearPlanForm()">Clear</button>
+
+        <p id="planMessage" class="message"></p>
+    </div>
+
+    <!-- MOBILE PLANS -->
+    <div class="card">
+        <div class="card-heading">
+            <div class="card-icon">📋</div>
+            <div>
+                <h2>Mobile Plans</h2>
+                <p>View and manage available mobile plans.</p>
+            </div>
+        </div>
+
+        <button class="refresh-btn" onclick="loadPlans()">↻ Refresh Plans</button>
+
+        <div class="table-wrapper">
+            <table>
                 <thead>
                     <tr>
-                        <th>Name</th>
+                        <th>ID</th>
+                        <th>Plan</th>
                         <th>Price</th>
                         <th>Data</th>
                         <th>Validity</th>
-                        <th>Status</th>
                         <th>Actions</th>
                     </tr>
                 </thead>
-                <tbody id="planTable"></tbody>
+                <tbody id="plansTable"></tbody>
             </table>
         </div>
     </div>
 
-    <!-- ADD-ONS -->
-    <div class="card p-4">
-        <h4>Manage Add-ons</h4>
+    <!-- ADD / UPDATE ADDON -->
+    <div class="card">
+        <div class="card-heading">
+            <div class="card-icon">✨</div>
+            <div>
+                <h2>Add / Update Add-on</h2>
+                <p>Configure additional data and services.</p>
+            </div>
+        </div>
 
-        <form id="addonForm">
-            <input type="hidden" id="addonId">
+        <input type="hidden" id="addonId">
 
-            <div class="row">
-                <div class="col-md-6 mb-3">
-                    <label>Add-on Name</label>
-                    <input type="text" id="addonName" class="form-control" required>
-                </div>
-
-                <div class="col-md-6 mb-3">
-                    <label>Price (₹)</label>
-                    <input type="number" id="addonPrice" class="form-control" min="0" step="0.01" required>
-                </div>
-
-                <div class="col-md-6 mb-3">
-                    <label>Extra Data (GB)</label>
-                    <input type="number" id="addonData" class="form-control" min="0" step="0.1" required>
-                </div>
-
-                <div class="col-md-6 mb-3">
-                    <label>Validity (Days)</label>
-                    <input type="number" id="addonValidity" class="form-control" min="1" required>
-                </div>
-
-                <div class="col-12 mb-3">
-                    <label>Description</label>
-                    <textarea id="addonDescription" class="form-control"></textarea>
-                </div>
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Add-on Name</label>
+                <input id="addonName" placeholder="Enter add-on name">
             </div>
 
-            <button type="submit" class="btn btn-primary">Save Add-on</button>
-            <button type="button" class="btn btn-secondary" onclick="resetAddonForm()">Clear</button>
-        </form>
+            <div class="form-group">
+                <label>Price (₹)</label>
+                <input id="addonPrice" type="number" min="0" placeholder="Enter price">
+            </div>
 
-        <hr>
+            <div class="form-group full">
+                <label>Description</label>
+                <textarea id="addonDescription" placeholder="Enter description"></textarea>
+            </div>
 
-        <h5>Available Add-ons</h5>
-        <div class="table-responsive">
-            <table class="table table-bordered table-striped">
+            <div class="form-group">
+                <label>Extra Data (GB)</label>
+                <input id="addonData" type="number" min="0" placeholder="Enter extra data">
+            </div>
+
+            <div class="form-group">
+                <label>Validity (Days)</label>
+                <input id="addonValidity" type="number" min="1" placeholder="Enter validity">
+            </div>
+        </div>
+
+        <button onclick="saveAddon()">Save Add-on</button>
+        <button class="clear" onclick="clearAddonForm()">Clear</button>
+
+        <p id="addonMessage" class="message"></p>
+    </div>
+
+    <!-- AVAILABLE ADDONS -->
+    <div class="card">
+        <div class="card-heading">
+            <div class="card-icon">🛍️</div>
+            <div>
+                <h2>Available Add-ons</h2>
+                <p>View and manage available add-on services.</p>
+            </div>
+        </div>
+
+        <button class="refresh-btn" onclick="loadAddons()">↻ Refresh Add-ons</button>
+
+        <div class="table-wrapper">
+            <table>
                 <thead>
                     <tr>
-                        <th>Name</th>
+                        <th>ID</th>
+                        <th>Add-on</th>
                         <th>Price</th>
                         <th>Extra Data</th>
                         <th>Validity</th>
-                        <th>Status</th>
                         <th>Actions</th>
                     </tr>
                 </thead>
-                <tbody id="addonTable"></tbody>
+                <tbody id="addonsTable"></tbody>
             </table>
         </div>
     </div>
 
 </div>
 
+<footer>
+    © 2026 Z-Telecom | Product Admin Console
+</footer>
+
 <script>
-    // MOBILE PLAN FUNCTIONS
-
     async function loadPlans() {
-        const response = await fetch('/api/plans/');
-        const plans = await response.json();
+        try {
+            const response = await fetch('/api/plans/');
+            if (!response.ok) throw new Error('Unable to load plans');
 
-        document.getElementById('planTable').innerHTML = plans.map(p => `
-            <tr>
-                <td>${escapeHTML(p.plan_name)}</td>
-                <td>₹${p.price}</td>
-                <td>${p.data_limit} GB</td>
-                <td>${p.validity_days} days</td>
-                <td>${p.is_active ? 'Active' : 'Inactive'}</td>
-                <td>
-                    <button class="btn btn-sm btn-warning" onclick="editPlan(${p.id})">Edit</button>
-                    <button class="btn btn-sm btn-danger" onclick="deletePlan(${p.id})">Delete</button>
-                </td>
-            </tr>
-        `).join('');
+            const plans = await response.json();
+            const table = document.getElementById('plansTable');
+            table.innerHTML = '';
+
+            plans.forEach(plan => {
+                const row = document.createElement('tr');
+
+                [
+                    plan.id,
+                    plan.plan_name,
+                    '₹' + plan.price,
+                    plan.data_limit + ' GB',
+                    plan.validity_days + ' days'
+                ].forEach(value => {
+                    const cell = document.createElement('td');
+                    cell.textContent = value;
+                    row.appendChild(cell);
+                });
+
+                const actions = document.createElement('td');
+
+                const edit = document.createElement('button');
+                edit.textContent = 'Edit';
+                edit.className = 'edit';
+                edit.onclick = () => editPlan(plan.id);
+
+                const del = document.createElement('button');
+                del.textContent = 'Delete';
+                del.className = 'delete';
+                del.onclick = () => deletePlan(plan.id);
+
+                actions.append(edit, del);
+                row.appendChild(actions);
+                table.appendChild(row);
+            });
+        } catch (error) {
+            document.getElementById('planMessage').textContent = error.message;
+        }
     }
 
-    document.getElementById('planForm').addEventListener('submit', async function(e) {
-        e.preventDefault();
-
+    async function savePlan() {
         const id = document.getElementById('planId').value;
 
         const data = {
-            plan_name: document.getElementById('planName').value,
+            plan_name: document.getElementById('planName').value.trim(),
+            description: document.getElementById('planDescription').value,
             price: document.getElementById('planPrice').value,
             data_limit: document.getElementById('planData').value,
-            validity_days: document.getElementById('planValidity').value,
-            description: document.getElementById('planDescription').value
+            validity_days: document.getElementById('planValidity').value
         };
 
-        const url = id ? `/api/plans/update/${id}/` : '/api/plans/add/';
-
-        const response = await fetch(url, {
-            method: 'POST',
-            headers: {'Content-Type': 'application/json'},
-            body: JSON.stringify(data)
-        });
-
-        const result = await response.json();
-        alert(result.message || result.error);
-
-        if (response.ok) {
-            resetPlanForm();
-            loadPlans();
+        if (!data.plan_name || data.price === '' ||
+            data.data_limit === '' || data.validity_days === '') {
+            alert('Please fill all required plan fields');
+            return;
         }
-    });
+
+        const url = id
+            ? `/api/plans/update/${id}/`
+            : '/api/plans/add/';
+
+        try {
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+            if (!response.ok) throw new Error(result.error || 'Save failed');
+
+            document.getElementById('planMessage').textContent = result.message;
+            clearPlanForm();
+            loadPlans();
+        } catch (error) {
+            alert(error.message);
+        }
+    }
 
     async function editPlan(id) {
         const response = await fetch('/api/plans/');
         const plans = await response.json();
-        const p = plans.find(item => item.id === id);
+        const plan = plans.find(item => item.id === id);
 
-        if (!p) return;
+        if (!plan) return;
 
-        document.getElementById('planId').value = p.id;
-        document.getElementById('planName').value = p.plan_name;
-        document.getElementById('planPrice').value = p.price;
-        document.getElementById('planData').value = p.data_limit;
-        document.getElementById('planValidity').value = p.validity_days;
-        document.getElementById('planDescription').value = p.description;
-        window.scrollTo(0, 0);
+        document.getElementById('planId').value = plan.id;
+        document.getElementById('planName').value = plan.plan_name;
+        document.getElementById('planDescription').value = plan.description;
+        document.getElementById('planPrice').value = plan.price;
+        document.getElementById('planData').value = plan.data_limit;
+        document.getElementById('planValidity').value = plan.validity_days;
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function clearPlanForm() {
+        ['planId', 'planName', 'planDescription', 'planPrice',
+         'planData', 'planValidity'].forEach(id => {
+            document.getElementById(id).value = '';
+        });
     }
 
     async function deletePlan(id) {
-        if (!confirm('Are you sure you want to delete this plan?')) return;
+        if (!confirm('Delete this plan permanently?')) return;
 
         const response = await fetch(`/api/plans/delete/${id}/`, {
             method: 'POST'
         });
 
         const result = await response.json();
-        alert(result.message || result.error);
-        if (response.ok) loadPlans();
+
+        if (!response.ok) {
+            alert(result.error || 'Delete failed');
+            return;
+        }
+
+        alert(result.message);
+        loadPlans();
     }
-
-    function resetPlanForm() {
-        document.getElementById('planForm').reset();
-        document.getElementById('planId').value = '';
-    }
-
-
-    // ADD-ON FUNCTIONS
 
     async function loadAddons() {
-        const response = await fetch('/api/addons/');
-        const addons = await response.json();
+        try {
+            const response = await fetch('/api/addons/');
+            if (!response.ok) throw new Error('Unable to load add-ons');
 
-        document.getElementById('addonTable').innerHTML = addons.map(a => `
-            <tr>
-                <td>${escapeHTML(a.addon_name)}</td>
-                <td>₹${a.price}</td>
-                <td>${a.extra_data} GB</td>
-                <td>${a.validity_days} days</td>
-                <td>${a.is_active ? 'Active' : 'Inactive'}</td>
-                <td>
-                    <button class="btn btn-sm btn-warning" onclick="editAddon(${a.id})">Edit</button>
-                    <button class="btn btn-sm btn-danger" onclick="deleteAddon(${a.id})">Delete</button>
-                </td>
-            </tr>
-        `).join('');
+            const addons = await response.json();
+            const table = document.getElementById('addonsTable');
+            table.innerHTML = '';
+
+            addons.forEach(addon => {
+                const row = document.createElement('tr');
+
+                [
+                    addon.id,
+                    addon.addon_name,
+                    '₹' + addon.price,
+                    addon.extra_data + ' GB',
+                    addon.validity_days + ' days'
+                ].forEach(value => {
+                    const cell = document.createElement('td');
+                    cell.textContent = value;
+                    row.appendChild(cell);
+                });
+
+                const actions = document.createElement('td');
+
+                const edit = document.createElement('button');
+                edit.textContent = 'Edit';
+                edit.className = 'edit';
+                edit.onclick = () => editAddon(addon.id);
+
+                const del = document.createElement('button');
+                del.textContent = 'Delete';
+                del.className = 'delete';
+                del.onclick = () => deleteAddon(addon.id);
+
+                actions.append(edit, del);
+                row.appendChild(actions);
+                table.appendChild(row);
+            });
+        } catch (error) {
+            document.getElementById('addonMessage').textContent = error.message;
+        }
     }
 
-    document.getElementById('addonForm').addEventListener('submit', async function(e) {
-        e.preventDefault();
-
+    async function saveAddon() {
         const id = document.getElementById('addonId').value;
 
         const data = {
-            addon_name: document.getElementById('addonName').value,
+            addon_name: document.getElementById('addonName').value.trim(),
+            description: document.getElementById('addonDescription').value,
             price: document.getElementById('addonPrice').value,
-            extra_data: document.getElementById('addonData').value,
-            validity_days: document.getElementById('addonValidity').value,
-            description: document.getElementById('addonDescription').value
+            extra_data: document.getElementById('addonData').value || 0,
+            validity_days: document.getElementById('addonValidity').value || 30
         };
 
-        const url = id ? `/api/addons/update/${id}/` : '/api/addons/add/';
-
-        const response = await fetch(url, {
-            method: 'POST',
-            headers: {'Content-Type': 'application/json'},
-            body: JSON.stringify(data)
-        });
-
-        const result = await response.json();
-        alert(result.message || result.error);
-
-        if (response.ok) {
-            resetAddonForm();
-            loadAddons();
+        if (!data.addon_name || data.price === '') {
+            alert('Please enter add-on name and price');
+            return;
         }
-    });
+
+        const url = id
+            ? `/api/addons/update/${id}/`
+            : '/api/addons/add/';
+
+        try {
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+            if (!response.ok) throw new Error(result.error || 'Save failed');
+
+            document.getElementById('addonMessage').textContent = result.message;
+            clearAddonForm();
+            loadAddons();
+        } catch (error) {
+            alert(error.message);
+        }
+    }
 
     async function editAddon(id) {
         const response = await fetch('/api/addons/');
         const addons = await response.json();
-        const a = addons.find(item => item.id === id);
+        const addon = addons.find(item => item.id === id);
 
-        if (!a) return;
+        if (!addon) return;
 
-        document.getElementById('addonId').value = a.id;
-        document.getElementById('addonName').value = a.addon_name;
-        document.getElementById('addonPrice').value = a.price;
-        document.getElementById('addonData').value = a.extra_data;
-        document.getElementById('addonValidity').value = a.validity_days;
-        document.getElementById('addonDescription').value = a.description;
-        window.scrollTo(0, document.body.scrollHeight);
+        document.getElementById('addonId').value = addon.id;
+        document.getElementById('addonName').value = addon.addon_name;
+        document.getElementById('addonDescription').value = addon.description;
+        document.getElementById('addonPrice').value = addon.price;
+        document.getElementById('addonData').value = addon.extra_data;
+        document.getElementById('addonValidity').value = addon.validity_days;
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function clearAddonForm() {
+        ['addonId', 'addonName', 'addonDescription', 'addonPrice',
+         'addonData', 'addonValidity'].forEach(id => {
+            document.getElementById(id).value = '';
+        });
     }
 
     async function deleteAddon(id) {
-        if (!confirm('Are you sure you want to delete this add-on?')) return;
+        if (!confirm('Delete this add-on permanently?')) return;
 
         const response = await fetch(`/api/addons/delete/${id}/`, {
             method: 'POST'
         });
 
         const result = await response.json();
-        alert(result.message || result.error);
-        if (response.ok) loadAddons();
+
+        if (!response.ok) {
+            alert(result.error || 'Delete failed');
+            return;
+        }
+
+        alert(result.message);
+        loadAddons();
     }
 
-    function resetAddonForm() {
-        document.getElementById('addonForm').reset();
-        document.getElementById('addonId').value = '';
-    }
-
-    function escapeHTML(value) {
-        return String(value ?? '').replace(/[&<>"']/g, char => ({
-            '&': '&amp;',
-            '<': '&lt;',
-            '>': '&gt;',
-            '"': '&quot;',
-            "'": '&#39;'
-        })[char]);
-    }
-
-    // LOAD DATA
     loadPlans();
     loadAddons();
 </script>
 
 </body>
 </html>
-
