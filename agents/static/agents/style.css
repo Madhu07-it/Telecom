@@ -42,7 +42,6 @@ button, input, select {
 }
 
 /* SIDEBAR */
-
 .sidebar {
     width: 255px;
     background: var(--white);
@@ -190,7 +189,6 @@ button, input, select {
 }
 
 /* MAIN */
-
 .main-content {
     margin-left: 255px;
     width: calc(100% - 255px);
@@ -262,7 +260,6 @@ button, input, select {
 }
 
 /* WELCOME BANNER */
-
 .welcome-banner {
     background: linear-gradient(115deg, #7E7CF3, #A49EF8);
     border-radius: 20px;
@@ -302,7 +299,6 @@ button, input, select {
 }
 
 /* STATISTICS */
-
 .stats-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -361,7 +357,6 @@ button, input, select {
 .warning-text { color: #E79B56; }
 
 /* SECTIONS */
-
 .content-section {
     margin-bottom: 34px;
 }
@@ -400,7 +395,6 @@ button, input, select {
 }
 
 /* CUSTOMER DETAILS */
-
 .customer-card {
     background: white;
     border: 1px solid var(--border);
@@ -469,7 +463,6 @@ button, input, select {
 .active-text { color: #2AB77A; }
 
 /* USAGE */
-
 .usage-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -530,8 +523,26 @@ button, input, select {
     padding: 8px;
 }
 
-/* SERVICE TABLE */
+/* GOODWILL BUTTON */
+.credit-button {
+    border: none;
+    background: white;
+    color: #E56E7E;
+    padding: 12px 19px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: .2s;
+}
 
+.credit-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(100, 40, 40, .12);
+}
+
+/* SERVICE TABLE */
 .filter-select {
     padding: 9px 12px;
     border: 1px solid var(--border);
@@ -631,7 +642,6 @@ td:first-child {
 }
 
 /* COMPLAINT HISTORY */
-
 .complaint-card {
     background: white;
     border: 1px solid var(--border);
@@ -703,71 +713,13 @@ td:first-child {
 .pending { background: #FFF4E7; color: #D9984D; }
 .progress { background: #F0EFFF; color: #7773E6; }
 
-/* GOODWILL */
-
-.goodwill-card {
-    background: linear-gradient(110deg, #F7A99B, #F06A7A);
-    border-radius: 18px;
-    padding: 25px;
-    color: white;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-}
-
-.goodwill-info {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-}
-
-.goodwill-icon {
-    background: rgba(255,255,255,.22);
-    width: 48px;
-    height: 48px;
-    border-radius: 15px;
-    display: grid;
-    place-items: center;
-    font-size: 23px;
-}
-
-.goodwill-card h2 {
-    font-size: 16px;
-    margin-bottom: 6px;
-}
-
-.goodwill-card p {
-    font-size: 10px;
-    opacity: .9;
-}
-
-.credit-button {
-    border: none;
-    background: white;
-    color: #E56E7E;
-    padding: 12px 19px;
-    border-radius: 30px;
-    font-weight: 700;
-    font-size: 10px;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: .2s;
-}
-
-.credit-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(100, 40, 40, .12);
-}
-
-/* MODAL */
-
+/* GOODWILL CREDIT MODAL - CORRECTED */
 .modal-overlay {
     display: none;
     position: fixed;
     inset: 0;
-    z-index: 50;
-    background: rgba(27, 25, 48, .45);
+    z-index: 1000;
+    background: rgba(27, 25, 48, .55);
     justify-content: center;
     align-items: center;
     padding: 15px;
@@ -778,46 +730,47 @@ td:first-child {
 }
 
 .modal {
+    display: block;
     background: white;
     border-radius: 20px;
     padding: 28px;
     width: 100%;
     max-width: 420px;
     position: relative;
-    box-shadow: 0 15px 50px rgba(0,0,0,.12);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, .2);
 }
 
 .close-modal {
     position: absolute;
-    right: 18px;
     top: 15px;
+    right: 18px;
     border: none;
-    background: none;
-    font-size: 26px;
-    color: var(--text);
+    background: transparent;
+    font-size: 25px;
     cursor: pointer;
 }
 
 .modal-icon {
-    width: 48px;
-    height: 48px;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
     background: var(--purple-light);
     color: var(--primary);
     display: grid;
     place-items: center;
-    border-radius: 14px;
-    font-size: 23px;
-    margin-bottom: 16px;
+    font-size: 22px;
 }
 
 .modal h2 {
     font-size: 20px;
+    margin: 15px 0 8px;
 }
 
-.modal > p {
+.modal p {
     font-size: 11px;
     color: var(--text);
-    margin: 8px 0 22px;
+    margin-bottom: 20px;
+    line-height: 1.6;
 }
 
 .modal form label {
@@ -827,17 +780,19 @@ td:first-child {
     margin: 15px 0 7px;
 }
 
-.modal form input, .modal form select {
+.modal form input,
+.modal form select {
     width: 100%;
     padding: 12px;
     border: 1px solid var(--border);
     border-radius: 10px;
     outline: none;
-    font-size: 11px;
+    font-size: 12px;
     background: white;
 }
 
-.modal form input:focus, .modal form select:focus {
+.modal form input:focus,
+.modal form select:focus {
     border-color: var(--primary);
 }
 
@@ -858,7 +813,6 @@ td:first-child {
 }
 
 /* TOAST AND FOOTER */
-
 .toast {
     position: fixed;
     bottom: 25px;
@@ -872,7 +826,7 @@ td:first-child {
     transform: translateY(15px);
     transition: .3s;
     pointer-events: none;
-    z-index: 100;
+    z-index: 1100;
 }
 
 .toast.show {
@@ -891,7 +845,6 @@ footer {
 }
 
 /* RESPONSIVE DESIGN */
-
 @media (max-width: 1100px) {
     .stats-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -915,13 +868,7 @@ footer {
 
     .brand > div:last-child,
     .menu-label,
-    .nav-link:not(.active) {
-        font-size: 0;
-    }
-
-    .brand h2, .brand small,
-    .sidebar-bottom,
-    .nav-link:not(.active) {
+    .sidebar-bottom {
         display: none;
     }
 

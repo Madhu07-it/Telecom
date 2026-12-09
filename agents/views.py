@@ -12,7 +12,7 @@ from .models import Customer, ServiceRequest, Plan, AddOn, Payment
 
 
 def agent_console(request):
-    return render(request, 'agents/index.html')
+    return render(request, 'agents/agent_console.html')
 
 
 def product_admin(request):

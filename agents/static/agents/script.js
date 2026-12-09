@@ -8,13 +8,14 @@ let customerBalance = 0;
 let currentCustomer = null;
 
 // 1. LOAD CUSTOMER DATA
-
 async function loadCustomers() {
+    const customerName = document.getElementById("customerName");
+
     try {
         const response = await fetch("/api/customers/");
 
         if (!response.ok) {
-            throw new Error("Customer API failed");
+            throw new Error("Customer API failed: " + response.status);
         }
 
         const customers = await response.json();
@@ -22,26 +23,24 @@ async function loadCustomers() {
         document.getElementById("totalCustomers").textContent =
             customers.length;
 
-        if (customers.length === 0) {
-            document.getElementById("customerName").textContent =
-                "No customers found";
+        if (!Array.isArray(customers) || customers.length === 0) {
+            customerName.textContent = "No customers found";
             return;
         }
 
+        console.log("Customer loaded:", customers[0]);
         displayCustomer(customers[0]);
 
     } catch (error) {
         console.error("Customer API Error:", error);
-        document.getElementById("customerName").textContent =
-            "Unable to load customer";
+        customerName.textContent = "Unable to load customer";
     }
 }
 
 // 2. DISPLAY CUSTOMER DETAILS
-
 function displayCustomer(customer) {
     currentCustomer = customer;
-    customerBalance = Number(customer.account_balance);
+    customerBalance = Number(customer.account_balance) || 0;
 
     document.getElementById("customerName").textContent =
         customer.name;
@@ -65,15 +64,16 @@ function displayCustomer(customer) {
     document.getElementById("customerPlan").textContent =
         customer.current_plan;
 
-    document.getElementById("customerBalance").textContent =
+    const formattedBalance =
         "₹" + customerBalance.toLocaleString("en-IN");
+
+    document.getElementById("customerBalance").textContent =
+        formattedBalance;
 
     document.getElementById("balance").textContent =
-        "₹" + customerBalance.toLocaleString("en-IN");
+        formattedBalance;
 
-    document.getElementById("customerDataUsed").textContent =
-        customer.data_used + " GB";
-
+    // Display data usage
     document.getElementById("usageData").innerHTML =
         customer.data_used + " <small>GB</small>";
 
@@ -85,13 +85,13 @@ function displayCustomer(customer) {
     document.getElementById("usageProgress").style.width =
         percentage + "%";
 
+    // Auto-fill customer in Goodwill Credit popup
     document.getElementById("creditCustomer").value =
         customer.name + " (CUS" +
         String(customer.id).padStart(5, "0") + ")";
 }
 
-// 3. LOAD SERVICE REQUESTS FROM DATABASE
-
+// 3. LOAD SERVICE REQUESTS
 async function loadServiceRequests() {
     const tbody = document.getElementById("requestsBody");
     const recordCount = document.getElementById("requestRecordCount");
@@ -104,15 +104,11 @@ async function loadServiceRequests() {
         }
 
         const requests = await response.json();
-
         tbody.innerHTML = "";
 
         if (requests.length === 0) {
-            tbody.innerHTML = `
-                <tr>
-                    <td colspan="6">No service requests found.</td>
-                </tr>
-            `;
+            tbody.innerHTML =
+                '<tr><td colspan="6">No service requests found.</td></tr>';
         }
 
         requests.forEach(item => {
@@ -140,26 +136,18 @@ async function loadServiceRequests() {
             const select = document.createElement("select");
 
             select.className = "status-select";
+            select.dataset.previousStatus = item.status;
 
             ["Pending", "In Progress", "Resolved"].forEach(status => {
                 const option = document.createElement("option");
-
                 option.value = status;
                 option.textContent = status;
-
-                if (item.status === status) {
-                    option.selected = true;
-                }
-
+                option.selected = item.status === status;
                 select.appendChild(option);
             });
 
-            // SAVE STATUS IN DATABASE
             select.addEventListener("change", async function () {
-                await updateRequestStatus(
-                    item.ticket_id,
-                    select
-                );
+                await updateRequestStatus(item.ticket_id, select);
             });
 
             statusCell.appendChild(select);
@@ -177,25 +165,20 @@ async function loadServiceRequests() {
         });
 
         recordCount.textContent = requests.length + " records";
-
         updateRequestCount();
         filterRequests();
 
     } catch (error) {
         console.error("Service Request API Error:", error);
 
-        tbody.innerHTML = `
-            <tr>
-                <td colspan="6">Unable to load service requests.</td>
-            </tr>
-        `;
+        tbody.innerHTML =
+            '<tr><td colspan="6">Unable to load service requests.</td></tr>';
 
         recordCount.textContent = "0 records";
     }
 }
 
-// 4. UPDATE REQUEST STATUS IN DATABASE
-
+// 4. UPDATE REQUEST STATUS
 async function updateRequestStatus(ticketId, select) {
     const newStatus = select.value;
     const oldStatus = select.dataset.previousStatus || "Pending";
@@ -203,19 +186,16 @@ async function updateRequestStatus(ticketId, select) {
     select.disabled = true;
 
     try {
-        const response = await fetch(
-            "/api/service-requests/update/",
-            {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    ticket_id: ticketId,
-                    status: newStatus
-                })
-            }
-        );
+        const response = await fetch("/api/service-requests/update/", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                ticket_id: ticketId,
+                status: newStatus
+            })
+        });
 
         const result = await response.json();
 
@@ -224,17 +204,13 @@ async function updateRequestStatus(ticketId, select) {
         }
 
         select.dataset.previousStatus = newStatus;
-
         updateRequestCount();
         filterRequests();
-
         showToast("Status saved successfully!");
 
     } catch (error) {
         console.error("Status Update Error:", error);
-
         select.value = oldStatus;
-
         showToast("Unable to update status. Try again.");
 
     } finally {
@@ -243,16 +219,13 @@ async function updateRequestStatus(ticketId, select) {
 }
 
 // 5. GLOBAL SEARCH
-
 const globalSearch = document.getElementById("globalSearch");
 
 globalSearch.addEventListener("input", function () {
     filterRequests();
 
     const value = this.value.toLowerCase();
-
-    const customerCard =
-        document.querySelector(".customer-card");
+    const customerCard = document.querySelector(".customer-card");
 
     if (customerCard) {
         customerCard.style.display =
@@ -262,39 +235,32 @@ globalSearch.addEventListener("input", function () {
 });
 
 // 6. SERVICE REQUEST FILTER
-
 const statusFilter = document.getElementById("statusFilter");
 
 function filterRequests() {
     const selectedStatus = statusFilter.value;
     const searchValue = globalSearch.value.toLowerCase();
 
-    document.querySelectorAll("#requestTable tbody tr")
-        .forEach(row => {
-            const select = row.querySelector(".status-select");
+    document.querySelectorAll("#requestTable tbody tr").forEach(row => {
+        const select = row.querySelector(".status-select");
+        const status = select ? select.value : "";
 
-            const status = select ? select.value : "";
+        const matchesStatus =
+            selectedStatus === "all" || status === selectedStatus;
 
-            const matchesStatus =
-                selectedStatus === "all" ||
-                status === selectedStatus;
+        const matchesSearch =
+            row.textContent.toLowerCase().includes(searchValue);
 
-            const matchesSearch =
-                row.textContent.toLowerCase().includes(searchValue);
-
-            row.style.display =
-                matchesStatus && matchesSearch ? "" : "none";
-        });
+        row.style.display =
+            matchesStatus && matchesSearch ? "" : "none";
+    });
 }
 
 statusFilter.addEventListener("change", filterRequests);
 
 // 7. UPDATE OPEN REQUEST COUNT
-
 function updateRequestCount() {
-    const statusSelects =
-        document.querySelectorAll(".status-select");
-
+    const statusSelects = document.querySelectorAll(".status-select");
     let count = 0;
 
     statusSelects.forEach(select => {
@@ -307,13 +273,17 @@ function updateRequestCount() {
 }
 
 // 8. GOODWILL CREDIT MODAL
-
 const creditModal = document.getElementById("creditModal");
 const openCredit = document.getElementById("openCredit");
 const closeCredit = document.getElementById("closeCredit");
 const creditForm = document.getElementById("creditForm");
 
 openCredit.addEventListener("click", () => {
+    if (!currentCustomer) {
+        showToast("Customer details are not loaded yet.");
+        return;
+    }
+
     creditModal.classList.add("show");
 });
 
@@ -328,16 +298,19 @@ creditModal.addEventListener("click", event => {
 });
 
 // 9. GOODWILL CREDIT - FRONTEND DEMO ONLY
-
 creditForm.addEventListener("submit", function (event) {
     event.preventDefault();
+
+    if (!currentCustomer) {
+        showToast("Customer details are not loaded.");
+        return;
+    }
 
     const amount = Number(
         document.getElementById("creditAmount").value
     );
 
-    const reason =
-        document.getElementById("creditReason").value;
+    const reason = document.getElementById("creditReason").value;
 
     if (!Number.isFinite(amount) || amount < 1 || amount > 500) {
         showToast("Enter an amount between ₹1 and ₹500.");
@@ -351,11 +324,11 @@ creditForm.addEventListener("submit", function (event) {
 
     customerBalance += amount;
 
-    document.getElementById("balance").textContent =
+    const formattedBalance =
         "₹" + customerBalance.toLocaleString("en-IN");
 
-    document.getElementById("customerBalance").textContent =
-        "₹" + customerBalance.toLocaleString("en-IN");
+    document.getElementById("balance").textContent = formattedBalance;
+    document.getElementById("customerBalance").textContent = formattedBalance;
 
     creditModal.classList.remove("show");
     creditForm.reset();
@@ -364,7 +337,6 @@ creditForm.addEventListener("submit", function (event) {
 });
 
 // 10. TOAST MESSAGE
-
 let toastTimer;
 
 function showToast(message) {
@@ -381,21 +353,16 @@ function showToast(message) {
 }
 
 // 11. SIDEBAR NAVIGATION
-
 const navLinks = document.querySelectorAll(".nav-link");
 
 navLinks.forEach(link => {
     link.addEventListener("click", function () {
-        navLinks.forEach(item =>
-            item.classList.remove("active")
-        );
-
+        navLinks.forEach(item => item.classList.remove("active"));
         this.classList.add("active");
     });
 });
 
 // 12. LOAD DATABASE DATA
-
 loadCustomers();
 loadServiceRequests();
 

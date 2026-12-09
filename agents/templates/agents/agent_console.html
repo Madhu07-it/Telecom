@@ -1,0 +1,320 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Z-Telecom | Agent Console</title>
+    <link rel="stylesheet" href="{% static 'agents/style.css' %}">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">Z</div>
+            <div>
+                <h2>Z-Telecom</h2>
+                <small>Management System</small>
+            </div>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav>
+            <a href="/" class="nav-link active">👥 <span>Agent Console</span></a>
+            <a href="/api/product-admin/" class="nav-link">📦 <span>Product Admin</span></a>
+            <a href="/" class="nav-link">📊 <span>Dashboard</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="support-card">
+                <div class="support-icon">💬</div>
+                <h4>Need Help?</h4>
+                <p>Contact system support.</p>
+            </div>
+
+            <div class="agent-profile">
+                <div class="avatar">A</div>
+                <div>
+                    <strong>Agent Admin</strong>
+                    <small><span class="online-dot"></span> Online</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Agent Console</h2>
+                <p>Manage customers and service requests</p>
+            </div>
+
+            <div class="top-actions">
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input type="text" id="globalSearch"
+                           placeholder="Search customers or tickets...">
+                </div>
+                <button type="button" class="notification">🔔</button>
+                <div class="top-avatar">A</div>
+            </div>
+        </header>
+
+        <!-- WELCOME -->
+        <section class="welcome-banner">
+            <div>
+                <span class="banner-tag">CUSTOMER CARE</span>
+                <h1>Welcome back, Agent!</h1>
+                <p>Manage customer accounts and resolve service requests.</p>
+            </div>
+            <div class="banner-art">🎧</div>
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Total Customers</span>
+                    <span class="stat-icon purple">👥</span>
+                </div>
+                <h2 id="totalCustomers">0</h2>
+                <small>Registered customers</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Open Requests</span>
+                    <span class="stat-icon blue">📋</span>
+                </div>
+                <h2 id="openCount">0</h2>
+                <small>Requests to be resolved</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Customer Support</span>
+                    <span class="stat-icon green">✓</span>
+                </div>
+                <h2>Active</h2>
+                <small>Agent console status</small>
+            </div>
+
+        </section>
+
+        <!-- CUSTOMER OVERVIEW -->
+        <section class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Customer Overview</h2>
+                    <p>Selected customer account details</p>
+                </div>
+                <span class="live-badge">● LIVE DATA</span>
+            </div>
+
+            <div class="customer-card">
+
+                <div class="customer-info">
+                    <div class="customer-avatar" id="customerAvatar">C</div>
+
+                    <div>
+                        <h3 id="customerName">Loading customer...</h3>
+                        <p id="customerId">Customer ID: --</p>
+                        <span class="customer-status">Active Customer</span>
+                    </div>
+                </div>
+
+                <div class="customer-details-grid">
+
+                    <div>
+                        <small>Mobile Number</small>
+                        <strong id="customerMobile">--</strong>
+                    </div>
+
+                    <div>
+                        <small>Email</small>
+                        <strong id="customerEmail">--</strong>
+                    </div>
+
+                    <div>
+                        <small>Current Plan</small>
+                        <strong id="customerPlan">--</strong>
+                    </div>
+
+                    <div>
+                        <small>Account Balance</small>
+                        <strong id="customerBalance">₹0</strong>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ACCOUNT USAGE -->
+        <section class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Account Usage</h2>
+                    <p>Customer balance and data consumption</p>
+                </div>
+            </div>
+
+            <div class="usage-grid">
+
+                <div class="usage-card">
+                    <div class="usage-header">
+                        <div class="usage-icon purple">📶</div>
+                        <span>Data Usage</span>
+                    </div>
+
+                    <h2 id="usageData">0 <small>GB</small></h2>
+                    <p>Data consumed by customer</p>
+
+                    <div class="progress-track">
+                        <div class="progress-fill purple-fill"
+                             id="usageProgress" style="width:0%">
+                        </div>
+                    </div>
+
+                    <span class="usage-footer">Current usage</span>
+                </div>
+
+                <div class="usage-card">
+                    <div class="usage-header">
+                        <div class="usage-icon green">₹</div>
+                        <span>Available Balance</span>
+                    </div>
+
+                    <h2 id="balance">₹0</h2>
+                    <p>Current account balance</p>
+
+                    <button type="button"
+                            class="credit-button"
+                            id="openCredit">
+                        + Issue Goodwill Credit
+                    </button>
+
+                    <div class="balance-note">
+                        Demo credit updates the displayed balance only.
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SERVICE REQUESTS -->
+        <section class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Service Requests</h2>
+                    <p>View and update customer complaints</p>
+                </div>
+
+                <select id="statusFilter" class="filter-select">
+                    <option value="all">All Requests</option>
+                    <option value="Pending">Pending</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Resolved">Resolved</option>
+                </select>
+            </div>
+
+            <div class="table-card">
+
+                <div class="table-header">
+                    <h3>Request Records</h3>
+                    <span id="requestRecordCount">0 records</span>
+                </div>
+
+                <div class="table-scroll">
+                    <table id="requestTable">
+                        <thead>
+                            <tr>
+                                <th>Ticket ID</th>
+                                <th>Customer</th>
+                                <th>Request Type</th>
+                                <th>Date</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="requestsBody">
+                            <tr>
+                                <td colspan="6">Loading service requests...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </section>
+
+        <footer>
+            <span>© 2026 Z-Telecom Management System</span>
+            <span>Agent Console</span>
+        </footer>
+
+    </main>
+</div>
+
+<!-- GOODWILL CREDIT MODAL -->
+<div class="modal-overlay" id="creditModal">
+
+    <div class="modal">
+
+        <button type="button" class="close-modal" id="closeCredit">
+            ×
+        </button>
+
+        <div class="modal-icon">₹</div>
+
+        <h2>Issue Goodwill Credit</h2>
+
+        <p>Add a demo credit to the selected customer's displayed balance.</p>
+
+        <form id="creditForm">
+
+            <label for="creditCustomer">Customer</label>
+            <input type="text" id="creditCustomer"
+                   placeholder="Selected customer" readonly>
+
+            <label for="creditAmount">Credit Amount (₹)</label>
+            <input type="number" id="creditAmount"
+                   min="1" max="500"
+                   placeholder="Enter amount"
+                   required>
+
+            <label for="creditReason">Reason</label>
+            <select id="creditReason" required>
+                <option value="">Select a reason</option>
+                <option value="Service disruption">Service disruption</option>
+                <option value="Network issue">Network issue</option>
+                <option value="Customer satisfaction">Customer satisfaction</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <button type="submit" class="submit-credit">
+                Issue Credit
+            </button>
+
+        </form>
+    </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="{% static 'agents/script.js' %}"></script>
+
+</body>
+</html>
