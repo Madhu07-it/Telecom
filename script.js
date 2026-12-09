@@ -1,161 +1,18 @@
 
-// =====================================
-// Z-TELECOM AGENT CONSOLE
-// Frontend interaction
-// =====================================
-
-
-// 1. GLOBAL SEARCH
-
-const globalSearch = document.getElementById("globalSearch");
-
-globalSearch.addEventListener("input", function () {
-    const searchValue = this.value.toLowerCase();
-
-    // Search service request rows
-    document.querySelectorAll("#requestTable tbody tr").forEach(row => {
-        row.style.display = row.textContent.toLowerCase()
-            .includes(searchValue) ? "" : "none";
-    });
-
-    // Highlight customer card visibility
-    const customerCard = document.querySelector(".customer-card");
-    const customerMatch = customerCard.textContent
-        .toLowerCase().includes(searchValue);
-
-    customerCard.style.display =
-        searchValue === "" || customerMatch ? "" : "none";
-});
-
-
-// 2. SERVICE REQUEST FILTER
-
-const statusFilter = document.getElementById("statusFilter");
-
-function filterRequests() {
-    const selectedStatus = statusFilter.value;
-
-    document.querySelectorAll("#requestTable tbody tr").forEach(row => {
-        const status = row.querySelector(".status-select").value;
-
-        row.style.display =
-            selectedStatus === "all" || status === selectedStatus
-                ? ""
-                : "none";
-    });
-}
-
-statusFilter.addEventListener("change", filterRequests);
-
-
-// 3. UPDATE REQUEST STATUS
-
-const statusSelects = document.querySelectorAll(".status-select");
-
-function updateRequestCount() {
-    let openRequests = 0;
-
-    statusSelects.forEach(select => {
-        if (select.value !== "Resolved") {
-            openRequests++;
-        }
-    });
-
-    document.getElementById("openCount").textContent = openRequests;
-}
-
-statusSelects.forEach(select => {
-    select.addEventListener("change", function () {
-        updateRequestCount();
-        filterRequests();
-        showToast("Service request status updated!");
-    });
-});
-
-updateRequestCount();
-
-
-// 4. GOODWILL CREDIT MODAL
-
-const creditModal = document.getElementById("creditModal");
-const openCredit = document.getElementById("openCredit");
-const closeCredit = document.getElementById("closeCredit");
-const creditForm = document.getElementById("creditForm");
-
-openCredit.addEventListener("click", () => {
-    creditModal.classList.add("show");
-});
-
-closeCredit.addEventListener("click", () => {
-    creditModal.classList.remove("show");
-});
-
-creditModal.addEventListener("click", event => {
-    if (event.target === creditModal) {
-        creditModal.classList.remove("show");
-    }
-});
-
-
-// 5. PROCESS GOODWILL CREDIT
-
-let customerBalance = 250;
-
-creditForm.addEventListener("submit", function (event) {
-    event.preventDefault();
-
-    const amount = Number(
-        document.getElementById("creditAmount").value
-    );
-
-    const reason = document.getElementById("creditReason").value;
-
-    if (!Number.isFinite(amount) || amount < 1 || amount > 500) {
-        showToast("Enter an amount between ₹1 and ₹500.");
-        return;
-    }
-
-    if (!reason) {
-        showToast("Please select a credit reason.");
-        return;
-    }
-
-    // Simulate credit transaction
-    customerBalance += amount;
-
-    document.getElementById("balance").textContent =
-        "₹" + customerBalance.toLocaleString("en-IN");
-
-    creditModal.classList.remove("show");
-
-    creditForm.reset();
-
-    showToast(
-        "₹" + amount + " goodwill credit issued successfully!"
-    );
-});
-
-
-// 6. TOAST NOTIFICATION
-
-let toastTimer;
-
+// TOAST MESSAGE
 function showToast(message) {
     const toast = document.getElementById("toast");
 
     toast.textContent = message;
     toast.classList.add("show");
 
-    clearTimeout(toastTimer);
-
-    toastTimer = setTimeout(() => {
+    setTimeout(() => {
         toast.classList.remove("show");
     }, 3000);
 }
 
 
-// 7. SIDEBAR ACTIVE NAVIGATION
-
+// SIDEBAR ACTIVE LINK
 const navLinks = document.querySelectorAll(".nav-link");
 
 navLinks.forEach(link => {
@@ -166,8 +23,141 @@ navLinks.forEach(link => {
 });
 
 
-// 8. INITIALIZATION
+// 1. PLAN CATALOG
+const planButtons = document.querySelectorAll(".select-plan");
 
-console.log("Z-Telecom Agent Console loaded successfully!");
-console.log("Customer ID: CUS10245");
-console.log("Agent: Arun Kumar");
+planButtons.forEach(button => {
+    button.addEventListener("click", function () {
+        const plan = this.dataset.plan;
+        const price = this.dataset.price;
+
+        document.getElementById("newPlan").value = plan;
+
+        showToast(`${plan} selected. Price: ₹${price}`);
+        document.getElementById("change").scrollIntoView({
+            behavior: "smooth"
+        });
+    });
+});
+
+
+// 3. PLAN CHANGE
+document.getElementById("planChangeForm")
+    .addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const selectedPlan = document.getElementById("newPlan").value;
+
+        if (!selectedPlan) {
+            showToast("Please select a new plan.");
+            return;
+        }
+
+        document.getElementById("currentPlan").textContent = selectedPlan;
+
+        showToast("Demo: Plan change request submitted successfully!");
+        this.reset();
+    });
+
+
+// 4. ADD-ON PURCHASE
+const addonButtons = document.querySelectorAll(".buy-addon");
+
+addonButtons.forEach(button => {
+    button.addEventListener("click", function () {
+        const addon = this.dataset.addon;
+        const price = this.dataset.price;
+
+        showToast(`Demo: ${addon} selected for ₹${price}. No payment was made.`);
+    });
+});
+
+
+// 5. SERVICE REQUEST
+document.getElementById("serviceForm")
+    .addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const requestType = document.getElementById("requestType").value;
+
+        showToast(`Demo: ${requestType} request submitted successfully!`);
+        this.reset();
+    });
+
+
+// TICKET STORAGE FOR CURRENT DEMO SESSION
+const tickets = {};
+
+let ticketCounter = 1001;
+
+
+// 6. COMPLAINT REGISTRATION
+document.getElementById("complaintForm")
+    .addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const category = document.getElementById("complaintCategory").value;
+        const description = document.getElementById("complaintDescription").value;
+
+        const ticketId = "TKT" + ticketCounter++;
+
+        tickets[ticketId] = {
+            category: category,
+            description: description,
+            status: "Open"
+        };
+
+        showToast(`Complaint registered. Your Ticket ID is ${ticketId}`);
+
+        document.getElementById("ticketInput").value = ticketId;
+
+        document.getElementById("ticketResult").innerHTML =
+            `<strong>Ticket ID:</strong> ${ticketId}<br>
+             <strong>Category:</strong> ${category}<br>
+             <strong>Status:</strong> Open`;
+
+        this.reset();
+    });
+
+
+// TICKET TRACKING
+document.getElementById("trackForm")
+    .addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const ticketId = document.getElementById("ticketInput")
+            .value.trim().toUpperCase();
+
+        const result = document.getElementById("ticketResult");
+
+        if (tickets[ticketId]) {
+            const ticket = tickets[ticketId];
+
+            result.innerHTML =
+                `<strong>Ticket ID:</strong> ${ticketId}<br>
+                 <strong>Category:</strong> ${ticket.category}<br>
+                 <strong>Status:</strong> ${ticket.status}`;
+        } else {
+            result.textContent =
+                "Ticket not found. Register a complaint in this demo first.";
+        }
+    });
+
+
+// 7. USAGE ALERT PREFERENCES
+document.getElementById("saveAlerts")
+    .addEventListener("click", function () {
+        const checkboxes = document.querySelectorAll(
+            ".toggle-row input[type='checkbox']"
+        );
+
+        let enabledCount = 0;
+
+        checkboxes.forEach(checkbox => {
+            if (checkbox.checked) {
+                enabledCount++;
+            }
+        });
+
+        showToast(`${enabledCount} usage alert preferences enabled in this demo.`);
+    });
