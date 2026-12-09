@@ -42,7 +42,6 @@ button, input, select {
 }
 
 /* SIDEBAR */
-
 .sidebar {
     width: 255px;
     background: var(--white);
@@ -189,9 +188,7 @@ button, input, select {
     margin-left: auto;
 }
 
-
 /* MAIN */
-
 .main-content {
     margin-left: 255px;
     width: calc(100% - 255px);
@@ -262,9 +259,7 @@ button, input, select {
     color: var(--primary-dark);
 }
 
-
 /* WELCOME BANNER */
-
 .welcome-banner {
     background: linear-gradient(115deg, #7E7CF3, #A49EF8);
     border-radius: 20px;
@@ -303,9 +298,7 @@ button, input, select {
     padding-right: 30px;
 }
 
-
 /* STATISTICS */
-
 .stats-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -363,9 +356,7 @@ button, input, select {
 .positive { color: #31B77A; }
 .warning-text { color: #E79B56; }
 
-
 /* SECTIONS */
-
 .content-section {
     margin-bottom: 34px;
 }
@@ -403,9 +394,7 @@ button, input, select {
     background: var(--purple-light);
 }
 
-
 /* CUSTOMER DETAILS */
-
 .customer-card {
     background: white;
     border: 1px solid var(--border);
@@ -473,9 +462,7 @@ button, input, select {
 
 .active-text { color: #2AB77A; }
 
-
 /* USAGE */
-
 .usage-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -536,9 +523,7 @@ button, input, select {
     padding: 8px;
 }
 
-
 /* SERVICE TABLE */
-
 .filter-select {
     padding: 9px 12px;
     border: 1px solid var(--border);
@@ -625,9 +610,7 @@ td:first-child {
     cursor: pointer;
 }
 
-
 /* COMPLAINT HISTORY */
-
 .complaint-card {
     background: white;
     border: 1px solid var(--border);
@@ -699,9 +682,7 @@ td:first-child {
 .pending { background: #FFF4E7; color: #D9984D; }
 .progress { background: #F0EFFF; color: #7773E6; }
 
-
 /* GOODWILL */
-
 .goodwill-card {
     background: linear-gradient(110deg, #F7A99B, #F06A7A);
     border-radius: 18px;
@@ -757,9 +738,7 @@ td:first-child {
     box-shadow: 0 5px 15px rgba(100, 40, 40, .12);
 }
 
-
 /* MODAL */
-
 .modal-overlay {
     display: none;
     position: fixed;
@@ -855,9 +834,7 @@ td:first-child {
     background: var(--primary-dark);
 }
 
-
 /* TOAST AND FOOTER */
-
 .toast {
     position: fixed;
     bottom: 25px;
@@ -889,9 +866,7 @@ footer {
     font-size: 9px;
 }
 
-
 /* RESPONSIVE DESIGN */
-
 @media (max-width: 1100px) {
     .stats-grid {
         grid-template-columns: repeat(2, 1fr);
