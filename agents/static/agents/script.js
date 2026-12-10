@@ -2,10 +2,12 @@
 // =====================================
 // Z-TELECOM AGENT CONSOLE
 // Django Backend API Integration
+// Service Requests + Complaints
 // =====================================
 
 let customerBalance = 0;
 let currentCustomer = null;
+let allRequests = [];
 
 // 1. LOAD CUSTOMER DATA
 async function loadCustomers() {
@@ -28,7 +30,6 @@ async function loadCustomers() {
             return;
         }
 
-        console.log("Customer loaded:", customers[0]);
         displayCustomer(customers[0]);
 
     } catch (error) {
@@ -73,7 +74,6 @@ function displayCustomer(customer) {
     document.getElementById("balance").textContent =
         formattedBalance;
 
-    // Display data usage
     document.getElementById("usageData").innerHTML =
         customer.data_used + " <small>GB</small>";
 
@@ -85,13 +85,12 @@ function displayCustomer(customer) {
     document.getElementById("usageProgress").style.width =
         percentage + "%";
 
-    // Auto-fill customer in Goodwill Credit popup
     document.getElementById("creditCustomer").value =
         customer.name + " (CUS" +
         String(customer.id).padStart(5, "0") + ")";
 }
 
-// 3. LOAD SERVICE REQUESTS
+// 3. LOAD SERVICE REQUESTS AND COMPLAINTS
 async function loadServiceRequests() {
     const tbody = document.getElementById("requestsBody");
     const recordCount = document.getElementById("requestRecordCount");
@@ -100,15 +99,25 @@ async function loadServiceRequests() {
         const response = await fetch("/api/service-requests/");
 
         if (!response.ok) {
-            throw new Error("Service Request API failed");
+            throw new Error("Request API failed: " + response.status);
         }
 
         const requests = await response.json();
+
+        if (!Array.isArray(requests)) {
+            throw new Error("Invalid API response");
+        }
+
+        allRequests = requests;
         tbody.innerHTML = "";
 
         if (requests.length === 0) {
             tbody.innerHTML =
-                '<tr><td colspan="6">No service requests found.</td></tr>';
+                '<tr><td colspan="6">No requests or complaints found.</td></tr>';
+
+            recordCount.textContent = "0 records";
+            updateRequestCount();
+            return;
         }
 
         requests.forEach(item => {
@@ -121,14 +130,23 @@ async function loadServiceRequests() {
             customerCell.textContent = item.customer;
 
             const typeCell = document.createElement("td");
-            typeCell.textContent = item.request_type;
+
+            const typeLabel = item.record_type === "Complaint"
+                ? "🎫 Complaint: "
+                : "🛠️ Service: ";
+
+            typeCell.textContent =
+                typeLabel + item.request_type;
 
             const dateCell = document.createElement("td");
             dateCell.textContent = item.created_at;
 
             const priorityCell = document.createElement("td");
             const priority = document.createElement("span");
-            priority.className = "priority " + item.priority.toLowerCase();
+
+            priority.className =
+                "priority " + String(item.priority).toLowerCase();
+
             priority.textContent = item.priority;
             priorityCell.appendChild(priority);
 
@@ -137,6 +155,7 @@ async function loadServiceRequests() {
 
             select.className = "status-select";
             select.dataset.previousStatus = item.status;
+            select.dataset.ticketId = item.ticket_id;
 
             ["Pending", "In Progress", "Resolved"].forEach(status => {
                 const option = document.createElement("option");
@@ -165,20 +184,21 @@ async function loadServiceRequests() {
         });
 
         recordCount.textContent = requests.length + " records";
+
         updateRequestCount();
         filterRequests();
 
     } catch (error) {
-        console.error("Service Request API Error:", error);
+        console.error("Request API Error:", error);
 
         tbody.innerHTML =
-            '<tr><td colspan="6">Unable to load service requests.</td></tr>';
+            '<tr><td colspan="6">Unable to load requests. Check backend.</td></tr>';
 
         recordCount.textContent = "0 records";
     }
 }
 
-// 4. UPDATE REQUEST STATUS
+// 4. UPDATE REQUEST OR COMPLAINT STATUS
 async function updateRequestStatus(ticketId, select) {
     const newStatus = select.value;
     const oldStatus = select.dataset.previousStatus || "Pending";
@@ -204,13 +224,25 @@ async function updateRequestStatus(ticketId, select) {
         }
 
         select.dataset.previousStatus = newStatus;
+
+        const record = allRequests.find(
+            item => item.ticket_id === ticketId
+        );
+
+        if (record) {
+            record.status = newStatus;
+        }
+
         updateRequestCount();
         filterRequests();
-        showToast("Status saved successfully!");
+
+        showToast("Ticket status updated successfully!");
 
     } catch (error) {
         console.error("Status Update Error:", error);
+
         select.value = oldStatus;
+
         showToast("Unable to update status. Try again.");
 
     } finally {
@@ -234,7 +266,7 @@ globalSearch.addEventListener("input", function () {
     }
 });
 
-// 6. SERVICE REQUEST FILTER
+// 6. FILTER REQUESTS
 const statusFilter = document.getElementById("statusFilter");
 
 function filterRequests() {
@@ -260,7 +292,9 @@ statusFilter.addEventListener("change", filterRequests);
 
 // 7. UPDATE OPEN REQUEST COUNT
 function updateRequestCount() {
-    const statusSelects = document.querySelectorAll(".status-select");
+    const statusSelects =
+        document.querySelectorAll(".status-select");
+
     let count = 0;
 
     statusSelects.forEach(select => {
@@ -297,7 +331,7 @@ creditModal.addEventListener("click", event => {
     }
 });
 
-// 9. GOODWILL CREDIT - FRONTEND DEMO ONLY
+// 9. GOODWILL CREDIT - FRONTEND DEMO
 creditForm.addEventListener("submit", function (event) {
     event.preventDefault();
 
@@ -310,7 +344,8 @@ creditForm.addEventListener("submit", function (event) {
         document.getElementById("creditAmount").value
     );
 
-    const reason = document.getElementById("creditReason").value;
+    const reason =
+        document.getElementById("creditReason").value;
 
     if (!Number.isFinite(amount) || amount < 1 || amount > 500) {
         showToast("Enter an amount between ₹1 and ₹500.");
@@ -327,8 +362,11 @@ creditForm.addEventListener("submit", function (event) {
     const formattedBalance =
         "₹" + customerBalance.toLocaleString("en-IN");
 
-    document.getElementById("balance").textContent = formattedBalance;
-    document.getElementById("customerBalance").textContent = formattedBalance;
+    document.getElementById("balance").textContent =
+        formattedBalance;
+
+    document.getElementById("customerBalance").textContent =
+        formattedBalance;
 
     creditModal.classList.remove("show");
     creditForm.reset();

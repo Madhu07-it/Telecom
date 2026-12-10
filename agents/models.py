@@ -115,3 +115,56 @@ class Payment(models.Model):
 
     def __str__(self):
         return self.transaction_id
+
+
+# CUSTOMER ADD-ON PURCHASE MODEL
+class AddOnPurchase(models.Model):
+    customer = models.ForeignKey(
+        Customer,
+        on_delete=models.CASCADE
+    )
+    addon = models.ForeignKey(
+        AddOn,
+        on_delete=models.CASCADE
+    )
+    amount = models.DecimalField(
+        max_digits=10,
+        decimal_places=2
+    )
+    status = models.CharField(
+        max_length=20,
+        default="Success"
+    )
+    purchased_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.customer.name} - {self.addon.addon_name}"
+
+
+# CUSTOMER COMPLAINT MODEL
+class Complaint(models.Model):
+    customer = models.ForeignKey(
+        Customer,
+        on_delete=models.CASCADE
+    )
+    ticket_id = models.CharField(
+        max_length=20,
+        unique=True
+    )
+    category = models.CharField(max_length=100)
+    description = models.TextField()
+
+    status = models.CharField(
+        max_length=20,
+        choices=[
+            ("Pending", "Pending"),
+            ("In Progress", "In Progress"),
+            ("Resolved", "Resolved")
+        ],
+        default="Pending"
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.ticket_id

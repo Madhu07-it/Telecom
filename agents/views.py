@@ -7,9 +7,20 @@ from django.http import JsonResponse
 from django.shortcuts import render, get_object_or_404
 from django.views.decorators.http import require_POST
 from django.views.decorators.csrf import csrf_exempt
+from django.db import transaction
 
-from .models import Customer, ServiceRequest, Plan, AddOn, Payment
+from .models import (
+    Customer,
+    ServiceRequest,
+    Plan,
+    AddOn,
+    Payment,
+    AddOnPurchase,
+    Complaint
+)
 
+
+# PAGE VIEWS
 
 def agent_console(request):
     return render(request, 'agents/agent_console.html')
@@ -17,6 +28,10 @@ def agent_console(request):
 
 def product_admin(request):
     return render(request, 'agents/product_admin.html')
+
+
+def customer_portal(request):
+    return render(request, 'agents/customer_portal.html')
 
 
 # CUSTOMER APIs
@@ -68,6 +83,40 @@ def customer_detail(request, customer_id):
         "account_balance": float(c.account_balance),
         "data_used": c.data_used
     })
+
+
+# CUSTOMER PLAN CHANGE API
+
+@csrf_exempt
+@require_POST
+def change_customer_plan(request):
+    try:
+        data = json.loads(request.body)
+
+        customer_id = data.get("customer_id")
+        new_plan = data.get("plan_name")
+
+        if not customer_id or not new_plan:
+            return JsonResponse(
+                {"error": "Customer ID and plan name are required"},
+                status=400
+            )
+
+        customer = get_object_or_404(Customer, id=customer_id)
+        customer.current_plan = new_plan
+        customer.save()
+
+        return JsonResponse({
+            "message": "Plan changed successfully",
+            "customer_id": customer.id,
+            "current_plan": customer.current_plan
+        })
+
+    except (json.JSONDecodeError, ValueError, TypeError):
+        return JsonResponse(
+            {"error": "Invalid plan details"},
+            status=400
+        )
 
 
 @csrf_exempt
@@ -148,22 +197,159 @@ def delete_customer(request, customer_id):
     })
 
 
+# COMPLAINT REGISTRATION API
+
+@csrf_exempt
+@require_POST
+def create_complaint(request):
+    try:
+        data = json.loads(request.body)
+
+        category = data.get("category")
+        description = data.get("description")
+        customer_id = data.get("customer_id", 1)
+
+        if not category or not description:
+            return JsonResponse({
+                "error": "Category and description are required"
+            }, status=400)
+
+        customer = get_object_or_404(
+            Customer,
+            id=customer_id
+        )
+
+        complaint = Complaint.objects.create(
+            customer=customer,
+            ticket_id="CMP" + uuid.uuid4().hex[:8].upper(),
+            category=category,
+            description=description,
+            status="Pending"
+        )
+
+        return JsonResponse({
+            "message": "Complaint registered successfully",
+            "ticket_id": complaint.ticket_id,
+            "category": complaint.category,
+            "status": complaint.status
+        }, status=201)
+
+    except (json.JSONDecodeError, ValueError, TypeError):
+        return JsonResponse({
+            "error": "Invalid complaint details"
+        }, status=400)
+
+
 # SERVICE REQUEST APIs
+
+@csrf_exempt
+@require_POST
+def create_service_request(request):
+    try:
+        data = json.loads(request.body)
+
+        customer_id = data.get("customer_id")
+        request_type = data.get("request_type")
+        priority = data.get("priority", "Medium")
+
+        if not customer_id or not request_type:
+            return JsonResponse({
+                "error": "Customer ID and request type are required"
+            }, status=400)
+
+        if priority not in ["High", "Medium", "Low"]:
+            return JsonResponse({
+                "error": "Invalid priority"
+            }, status=400)
+
+        customer = get_object_or_404(Customer, id=customer_id)
+
+        ticket = ServiceRequest.objects.create(
+            customer=customer,
+            ticket_id="SR" + uuid.uuid4().hex[:8].upper(),
+            request_type=request_type,
+            priority=priority,
+            status="Pending"
+        )
+
+        return JsonResponse({
+            "message": "Service request submitted successfully",
+            "ticket_id": ticket.ticket_id,
+            "status": ticket.status
+        }, status=201)
+
+    except (json.JSONDecodeError, ValueError, TypeError):
+        return JsonResponse({
+            "error": "Invalid request details"
+        }, status=400)
+
+
+# TRACK SERVICE REQUEST AND COMPLAINT API
+
+def track_service_request(request, ticket_id):
+    if request.method != "GET":
+        return JsonResponse(
+            {"error": "GET method required"},
+            status=405
+        )
+
+    complaint = Complaint.objects.filter(
+        ticket_id=ticket_id
+    ).first()
+
+    if complaint:
+        return JsonResponse({
+            "ticket_id": complaint.ticket_id,
+            "request_type": complaint.category,
+            "priority": "Medium",
+            "status": complaint.status,
+            "customer": complaint.customer.name
+        })
+
+    ticket = get_object_or_404(
+        ServiceRequest,
+        ticket_id=ticket_id
+    )
+
+    return JsonResponse({
+        "ticket_id": ticket.ticket_id,
+        "request_type": ticket.request_type,
+        "priority": ticket.priority,
+        "status": ticket.status,
+        "customer": ticket.customer.name
+    })
 
 def service_request_list(request):
     requests = ServiceRequest.objects.all().order_by("-created_at")
+    complaints = Complaint.objects.all().order_by("-created_at")
 
-    data = [{
-        "ticket_id": item.ticket_id,
-        "customer": item.customer.name,
-        "request_type": item.request_type,
-        "priority": item.priority,
-        "status": item.status,
-        "created_at": item.created_at.strftime("%d-%m-%Y")
-    } for item in requests]
+    data = []
+
+    for item in requests:
+        data.append({
+            "ticket_id": item.ticket_id,
+            "customer": item.customer.name,
+            "request_type": item.request_type,
+            "priority": item.priority,
+            "status": item.status,
+            "created_at": item.created_at.strftime("%d-%m-%Y"),
+            "record_type": "Service Request"
+        })
+
+    for item in complaints:
+        data.append({
+            "ticket_id": item.ticket_id,
+            "customer": item.customer.name,
+            "request_type": item.category,
+            "priority": "Medium",
+            "status": item.status,
+            "created_at": item.created_at.strftime("%d-%m-%Y"),
+            "record_type": "Complaint"
+        })
 
     return JsonResponse(data, safe=False)
-
+@csrf_exempt
+@require_POST
 
 @csrf_exempt
 @require_POST
@@ -173,22 +359,52 @@ def update_request_status(request):
         ticket_id = data.get("ticket_id")
         new_status = data.get("status")
 
-        if new_status not in ["Pending", "In Progress", "Resolved"]:
-            return JsonResponse({"error": "Invalid status"}, status=400)
+        if not ticket_id:
+            return JsonResponse(
+                {"error": "Ticket ID is required"},
+                status=400
+            )
 
-        item = get_object_or_404(ServiceRequest, ticket_id=ticket_id)
+        if new_status not in ["Pending", "In Progress", "Resolved"]:
+            return JsonResponse(
+                {"error": "Invalid status"},
+                status=400
+            )
+
+        # First check Complaint
+        complaint = Complaint.objects.filter(
+            ticket_id=ticket_id
+        ).first()
+
+        if complaint:
+            complaint.status = new_status
+            complaint.save()
+
+            return JsonResponse({
+                "message": "Complaint status updated successfully",
+                "ticket_id": complaint.ticket_id,
+                "status": complaint.status
+            })
+
+        # Otherwise update Service Request
+        item = get_object_or_404(
+            ServiceRequest,
+            ticket_id=ticket_id
+        )
         item.status = new_status
         item.save()
 
         return JsonResponse({
-            "message": "Status updated successfully",
+            "message": "Service request status updated successfully",
             "ticket_id": item.ticket_id,
             "status": item.status
         })
 
     except (json.JSONDecodeError, TypeError):
-        return JsonResponse({"error": "Invalid JSON data"}, status=400)
-
+        return JsonResponse(
+            {"error": "Invalid JSON data"},
+            status=400
+        )
 
 # MOBILE PLAN APIs
 
@@ -364,6 +580,71 @@ def delete_addon(request, addon_id):
     return JsonResponse({
         "message": "Add-on deleted successfully",
         "addon_id": addon_id
+    })
+
+
+# CUSTOMER ADD-ON PURCHASE API
+
+@csrf_exempt
+@require_POST
+def purchase_addon(request):
+    try:
+        data = json.loads(request.body)
+
+        customer_id = data.get("customer_id")
+        addon_id = data.get("addon_id")
+
+        if not customer_id or not addon_id:
+            return JsonResponse({
+                "error": "Customer ID and Add-on ID are required"
+            }, status=400)
+
+        customer = get_object_or_404(Customer, id=customer_id)
+        addon = get_object_or_404(AddOn, id=addon_id, is_active=True)
+
+        with transaction.atomic():
+            purchase = AddOnPurchase.objects.create(
+                customer=customer,
+                addon=addon,
+                amount=addon.price,
+                status="Success"
+            )
+
+        return JsonResponse({
+            "message": "Add-on purchase recorded successfully",
+            "purchase_id": purchase.id,
+            "customer": customer.name,
+            "addon": addon.addon_name,
+            "amount": float(purchase.amount),
+            "status": purchase.status
+        }, status=201)
+
+    except (json.JSONDecodeError, ValueError, TypeError):
+        return JsonResponse({
+            "error": "Invalid purchase details"
+        }, status=400)
+
+
+# CUSTOMER ADD-ON PURCHASE HISTORY API
+
+def addon_purchase_history(request, customer_id):
+    customer = get_object_or_404(Customer, id=customer_id)
+
+    purchases = AddOnPurchase.objects.filter(
+        customer=customer
+    ).order_by("-purchased_at")
+
+    data = [{
+        "purchase_id": item.id,
+        "addon": item.addon.addon_name,
+        "amount": float(item.amount),
+        "status": item.status,
+        "purchased_at": item.purchased_at.strftime("%Y-%m-%d %H:%M")
+    } for item in purchases]
+
+    return JsonResponse({
+        "customer": customer.name,
+        "purchases": data
     })
 
 
