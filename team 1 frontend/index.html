@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Z-Telecom Customer Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage" class="login-page">
+    <div class="login-card">
+        <div class="logo">Z</div>
+        <h1>Z-Telecom</h1>
+        <p>Welcome to your Customer Portal</p>
+
+        <form id="loginForm">
+            <label>Mobile Number</label>
+            <input type="tel" id="mobile" maxlength="10"
+                   placeholder="Enter mobile number" required>
+            <button type="submit">Send OTP</button>
+        </form>
+
+        <form id="otpForm" class="hidden">
+            <label>Enter OTP</label>
+            <input type="text" id="otp" maxlength="6"
+                   placeholder="Enter 123456" required>
+            <button type="submit">Verify OTP</button>
+        </form>
+
+        <p id="loginMessage"></p>
+        <small>Demo OTP: 123456</small>
+    </div>
+</div>
+
+<!-- MAIN DASHBOARD -->
+<div id="dashboard" class="dashboard hidden">
+
+    <aside class="sidebar">
+        <h2 class="brand">Z-Telecom</h2>
+
+        <nav>
+            <a href="#" class="active" onclick="showPage('home',this)">⌂ Dashboard</a>
+            <a href="#" onclick="showPage('plans',this)">▤ Plans & Recharge</a>
+            <a href="#" onclick="showPage('usage',this)">◷ Usage History</a>
+            <a href="#" onclick="showPage('bills',this)">₹ My Bills</a>
+            <a href="#" onclick="showPage('support',this)">♡ Customer Care</a>
+        </nav>
+
+        <button class="logout" onclick="logout()">Logout</button>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Customer Portal</h2>
+                <p>Manage your connection easily</p>
+            </div>
+            <div class="user-info">
+                <div class="avatar">C</div>
+                <span id="userMobile">Customer</span>
+            </div>
+        </header>
+
+        <!-- HOME -->
+        <section id="home" class="page">
+
+            <div class="welcome">
+                <div>
+                    <h1>Hello, Welcome Back! 👋</h1>
+                    <p>Here's your telecom account overview.</p>
+                </div>
+                <span class="active-badge">● Active Account</span>
+            </div>
+
+            <h2 class="section-title">Account Overview</h2>
+
+            <div class="cards">
+                <div class="card coral">
+                    <h3>Available Balance</h3>
+                    <h1 id="balance">₹549</h1>
+                    <p id="accountType">Account Type</p>
+                </div>
+
+                <div class="card blue">
+                    <h3>Data Usage</h3>
+<h1 id="dataUsed">0 GB</h1>
+<p>Out of <span id="dataTotal">0</span> GB</p>
+<div class="progress">
+    <span id="dataProgress" style="width:0%"></span>
+</div>
+
+                <div class="card purple">
+                    <h3>Postpaid Bill</h3>
+                    <h1 id="billAmount">₹499</h1>
+                    <p id="billStatus">Due: 15 Dec 2026</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">Quick Services</h2>
+
+            <div class="services">
+                <button onclick="showPage('plans')">
+                    <span>📱</span>
+                    <b>Recharge</b>
+                </button>
+
+                <button onclick="showPage('bills')">
+                    <span>💳</span>
+                    <b>Pay Bills</b>
+                </button>
+
+                <button onclick="showPage('usage')">
+                    <span>📊</span>
+                    <b>Usage History</b>
+                </button>
+
+                <button onclick="showPage('support')">
+                    <span>🎧</span>
+                    <b>Customer Care</b>
+                </button>
+            </div>
+
+            <h2 class="section-title">Recent Transactions</h2>
+
+            <div class="table-box">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Transaction</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionList">
+                        <tr>
+                            <td>09 Dec 2026</td>
+                            <td>Previous Recharge</td>
+                            <td>₹299</td>
+                            <td class="success">Successful</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- RECHARGE -->
+        <section id="plans" class="page hidden">
+            <h1>Plans & Recharge</h1>
+            <p class="subtitle">Choose your preferred recharge plan.</p>
+
+            <div class="plan-container">
+                <div class="plan">
+                    <h3>Basic Plan</h3>
+                    <h1>₹199</h1>
+                    <p>28 Days Validity</p>
+                    <p>1 GB Data / Day</p>
+                    <p>Unlimited Calls</p>
+                    <button onclick="recharge(199)">Recharge Now</button>
+                </div>
+
+                <div class="plan featured">
+                    <span class="popular">POPULAR</span>
+                    <h3>Smart Plan</h3>
+                    <h1>₹299</h1>
+                    <p>28 Days Validity</p>
+                    <p>1.5 GB Data / Day</p>
+                    <p>Unlimited Calls</p>
+                    <button onclick="recharge(299)">Recharge Now</button>
+                </div>
+
+                <div class="plan">
+                    <h3>Unlimited Plan</h3>
+                    <h1>₹499</h1>
+                    <p>56 Days Validity</p>
+                    <p>2 GB Data / Day</p>
+                    <p>Unlimited Calls</p>
+                    <button onclick="recharge(499)">Recharge Now</button>
+                </div>
+            </div>
+
+            <div class="form-box">
+                <h2>Custom Recharge</h2>
+                <input type="number" id="customAmount"
+                       placeholder="Enter recharge amount">
+                <button onclick="customRecharge()">Recharge</button>
+            </div>
+        </section>
+
+        <!-- USAGE HISTORY -->
+        <section id="usage" class="page hidden">
+            <h1>Usage History</h1>
+            <p class="subtitle">Your monthly usage details.</p>
+
+            <div class="cards">
+                <div class="info-card">
+                    <h3>Internet Data</h3>
+                    <h1>12.8 GB</h1>
+                    <p>64% Used</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>Voice Calls</h3>
+                    <h1>340 Min</h1>
+                    <p>Monthly Usage</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>SMS Usage</h3>
+                    <h1>42</h1>
+                    <p>Messages Sent</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">Transaction History</h2>
+
+            <div class="table-box">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Transaction</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usageTransactions"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- BILLS -->
+        <section id="bills" class="page hidden">
+            <h1>Postpaid Bills</h1>
+            <p class="subtitle">View and pay your monthly bills.</p>
+
+            <div class="bill-card">
+                <h3>December 2026 Bill</h3>
+                <h1 id="billPageAmount">₹499</h1>
+                <p>Due Date: 15 December 2026</p>
+                <button id="payButton" onclick="payBill()">Pay Now</button>
+            </div>
+
+            <div class="form-box">
+                <h2>Bill Details</h2>
+                <p>Monthly Plan Charge: ₹399</p>
+                <p>Additional Usage: ₹60</p>
+                <p>Taxes: ₹40</p>
+                <hr>
+                <h3>Total Amount: ₹499</h3>
+            </div>
+        </section>
+
+        <!-- CUSTOMER CARE -->
+        <section id="support" class="page hidden">
+            <h1>Customer Care</h1>
+            <p class="subtitle">We are here to help you.</p>
+
+            <div class="info-card">
+                <h2>☎ Contact Support</h2>
+                <p>Customer Care: 1800-000-1234</p>
+                <p>Email: help@ztelecom.demo</p>
+                <p>Available: 24/7</p>
+            </div>
+
+            <div class="form-box">
+                <h2>Raise a Complaint</h2>
+                <form id="supportForm">
+                    <label>Complaint Type</label>
+                    <select id="complaintType">
+                        <option>Network Problem</option>
+                        <option>Recharge Problem</option>
+                        <option>Billing Problem</option>
+                        <option>Other</option>
+                    </select>
+
+                    <label>Message</label>
+                    <textarea id="complaintMessage"
+                              placeholder="Describe your issue"
+                              required></textarea>
+
+                    <button type="submit">Submit Complaint</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
