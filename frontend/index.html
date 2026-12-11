@@ -1,0 +1,443 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telecom Customer Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">T</div>
+            <div>
+                <h2>TeleCom</h2>
+                <small>Customer Portal</small>
+            </div>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav>
+            <a href="#catalog" class="nav-link active">📦 Plan Catalog</a>
+            <a href="#comparison" class="nav-link">⚖️ Plan Comparison</a>
+            <a href="#change" class="nav-link">🔄 Plan Change</a>
+            <a href="#addons" class="nav-link">✨ Add-on Purchase</a>
+            <a href="#service" class="nav-link">🛠️ Service Request</a>
+            <a href="#complaints" class="nav-link">🎫 Complaints & Tickets</a>
+            <a href="#alerts" class="nav-link">🔔 Usage Alerts</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+   <div class="avatar" id="customerAvatar">A</div>
+<div>
+    <strong id="customerName">Customer</strong>
+    <small id="customerPhone">98765 43210</small>
+</div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+            <div>
+                <h1>Customer Self-Care Portal</h1>
+                <p>Manage your telecom services in one place.</p>
+            </div>
+            <div class="top-actions">
+                <span class="notification">🔔</span>
+                <span class="user-name" id="welcomeName">Welcome, Customer</span>
+            </div>
+        </header>
+
+        <!-- DASHBOARD OVERVIEW -->
+ 
+<!-- DASHBOARD OVERVIEW -->
+<section class="overview">
+
+    <div class="stat-card">
+        <div class="stat-icon">📱</div>
+        <div>
+            <p>Mobile Number</p>
+            <h3 id="dashboardPhone">98765 43210</h3>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">📦</div>
+        <div>
+            <p>Current Plan</p>
+            <h3 id="currentPlan">Premium 599</h3>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">📊</div>
+        <div>
+            <p>Data Usage</p>
+            <h3 id="dashboardDataUsage">1.5 GB / 2 GB</h3>
+        </div>
+    </div>
+
+</section>
+
+
+        <!-- 1. PLAN CATALOG -->
+        <section class="content-section" id="catalog">
+            <div class="section-heading">
+                <div>
+                    <h2>Plan Catalog</h2>
+                    <p>Explore available recharge plans.</p>
+                </div>
+                <span class="section-tag">01</span>
+            </div>
+
+            <div class="plan-grid">
+
+                <div class="plan-card">
+                    <span class="plan-label">Basic</span>
+                    <h3>Starter Plan</h3>
+                    <h1>₹199<span>/28 days</span></h1>
+                    <ul>
+                        <li>1 GB Data / Day</li>
+                        <li>Unlimited Calls</li>
+                        <li>100 SMS / Day</li>
+                        <li>28 Days Validity</li>
+                    </ul>
+                    <button class="primary-btn select-plan"
+                        data-plan="Starter Plan" data-price="199">
+                        Select Plan
+                    </button>
+                </div>
+
+                <div class="plan-card featured">
+                    <span class="plan-label">Popular</span>
+                    <h3>Premium Plan</h3>
+                    <h1>₹599<span>/84 days</span></h1>
+                    <ul>
+                        <li>2 GB Data / Day</li>
+                        <li>Unlimited Calls</li>
+                        <li>100 SMS / Day</li>
+                        <li>84 Days Validity</li>
+                    </ul>
+                    <button class="primary-btn select-plan"
+                        data-plan="Premium Plan" data-price="599">
+                        Select Plan
+                    </button>
+                </div>
+
+                <div class="plan-card">
+                    <span class="plan-label">Unlimited</span>
+                    <h3>Ultimate Plan</h3>
+                    <h1>₹999<span>/90 days</span></h1>
+                    <ul>
+                        <li>3 GB Data / Day</li>
+                        <li>Unlimited Calls</li>
+                        <li>100 SMS / Day</li>
+                        <li>90 Days Validity</li>
+                    </ul>
+                    <button class="primary-btn select-plan"
+                        data-plan="Ultimate Plan" data-price="999">
+                        Select Plan
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 2. PLAN COMPARISON -->
+        <section class="content-section" id="comparison">
+            <div class="section-heading">
+                <div>
+                    <h2>Plan Comparison</h2>
+                    <p>Compare plans and choose the right one.</p>
+                </div>
+                <span class="section-tag">02</span>
+            </div>
+
+<div class="table-container">
+    <table id="planComparisonTable">
+        <thead id="comparisonHead"></thead>
+        <tbody id="comparisonBody"></tbody>
+    </table>
+</div>
+
+        </section>
+
+        <!-- 3. PLAN CHANGE -->
+        <section class="content-section" id="change">
+            <div class="section-heading">
+                <div>
+                    <h2>Plan Change</h2>
+                    <p>Request a change to your current plan.</p>
+                </div>
+                <span class="section-tag">03</span>
+            </div>
+
+            <div class="form-card">
+                <form id="planChangeForm">
+                    <label>Current Plan</label>
+                   <input type="text" id="currentPlanInput" value="Loading..." readonly>
+
+                    <label>Select New Plan</label>
+                    <select id="newPlan" required>
+                        <option value="">Choose a plan</option>
+                        <option value="Starter Plan">Starter Plan - ₹199</option>
+                        <option value="Premium Plan">Premium Plan - ₹599</option>
+                        <option value="Ultimate Plan">Ultimate Plan - ₹999</option>
+                    </select>
+
+                    <label>Reason for Change</label>
+                    <textarea placeholder="Enter your reason..." required></textarea>
+
+                    <button type="submit" class="primary-btn">
+                        Submit Plan Change
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 4. ADD-ON PURCHASE -->
+        <section class="content-section" id="addons">
+            <div class="section-heading">
+                <div>
+                    <h2>Add-on Purchase</h2>
+                    <p>Get additional data and services.</p>
+                </div>
+                <span class="section-tag">04</span>
+            </div>
+
+            <div class="addon-grid">
+                <div class="addon-card">
+                    <div class="addon-icon">🌐</div>
+                    <h3>Data Booster</h3>
+                    <p>Additional 5 GB Data</p>
+                    <h2>₹49</h2>
+                    <button class="primary-btn buy-addon"
+                        data-addon="Data Booster" data-price="49">
+                        Purchase
+                    </button>
+                </div>
+
+                <div class="addon-card">
+                    <div class="addon-icon">🎬</div>
+                    <h3>Entertainment Pack</h3>
+                    <p>Entertainment access</p>
+                    <h2>₹99</h2>
+                    <button class="primary-btn buy-addon"
+                        data-addon="Entertainment Pack" data-price="99">
+                        Purchase
+                    </button>
+                </div>
+
+                <div class="addon-card">
+                    <div class="addon-icon">📞</div>
+                    <h3>Calling Pack</h3>
+                    <p>Additional calling benefits</p>
+                    <h2>₹29</h2>
+                    <button class="primary-btn buy-addon"
+                        data-addon="Calling Pack" data-price="29">
+                        Purchase
+                    </button>
+                </div>
+            </div>
+        </section>
+
+       
+<!-- 5. SERVICE REQUEST -->
+<section class="content-section" id="service">
+
+    <div class="section-heading">
+        <div>
+            <h2>Service Request</h2>
+            <p>Submit a request for telecom services.</p>
+        </div>
+        <span class="section-tag">05</span>
+    </div>
+
+    <div class="form-card">
+        <form id="serviceForm">
+
+            <label>Request Type</label>
+            <select id="requestType" required>
+                <option value="">Select request type</option>
+                <option>SIM Replacement</option>
+                <option>Network Issue</option>
+                <option>Billing Assistance</option>
+                <option>Internet Connectivity</option>
+                <option>Other Service</option>
+            </select>
+
+            <label>Description</label>
+            <textarea
+                id="serviceDescription"
+                placeholder="Describe your request..."
+                required></textarea>
+
+            <label>Contact Number</label>
+            <input
+                type="tel"
+                pattern="[0-9]{10}"
+                placeholder="Enter 10 digit number"
+                required>
+
+            <button type="submit" class="primary-btn">
+                Submit Request
+            </button>
+
+        </form>
+    </div>
+
+    <!-- RECENT SERVICE REQUESTS -->
+    <div class="form-card">
+        <h3>Recent Service Requests</h3>
+
+        <div id="serviceRequestHistory">
+            <p>Loading service requests...</p>
+        </div>
+    </div>
+
+</section>
+
+        <!-- 6. COMPLAINT AND TICKET TRACKING -->
+        <section class="content-section" id="complaints">
+            <div class="section-heading">
+                <div>
+                    <h2>Complaint & Ticket Tracking</h2>
+                    <p>Register a complaint and check ticket status.</p>
+                </div>
+                <span class="section-tag">06</span>
+            </div>
+
+            <div class="two-column">
+
+                <div class="form-card">
+                    <h3>Register Complaint</h3>
+
+                    <form id="complaintForm">
+                        <label>Complaint Category</label>
+                        <select id="complaintCategory" required>
+                            <option value="">Select category</option>
+                            <option>Network Problem</option>
+                            <option>Billing Problem</option>
+                            <option>Data Problem</option>
+                            <option>Call Problem</option>
+                            <option>Other</option>
+                        </select>
+
+                        <label>Complaint Description</label>
+                        <textarea id="complaintDescription"
+                            placeholder="Explain your complaint..." required></textarea>
+
+                        <button type="submit" class="primary-btn">
+                            Register Complaint
+                        </button>
+                    </form>
+                </div>
+
+                <div class="form-card">
+                    <h3>Track Your Ticket</h3>
+
+                    <form id="trackForm">
+                        <label>Enter Ticket ID</label>
+                        <input type="text" id="ticketInput"
+                            placeholder="Example: TKT1001" required>
+
+                        <button type="submit" class="primary-btn">
+                            Track Ticket
+                        </button>
+                    </form>
+
+                    <div id="ticketResult" class="ticket-result">
+                        Ticket status will appear here.
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 7. USAGE ALERTS -->
+        <section class="content-section" id="alerts">
+            <div class="section-heading">
+                <div>
+                    <h2>Usage Alerts</h2>
+                    <p>Monitor your data usage and alert preferences.</p>
+                </div>
+                <span class="section-tag">07</span>
+            </div>
+
+            <div class="usage-card">
+                <div class="usage-header">
+                    <div>
+                        <h3>Daily Data Usage</h3>
+                        <p>Today's usage overview</p>
+                    </div>
+                    <h2 id="usagePercentage">75%</h2>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="usageProgress"></div>
+                </div>
+
+                <div class="usage-details">
+                   <span id="usedData">Used: 1.5 GB</span>
+                   <span id="remainingData">Remaining: 0.5 GB</span>
+                </div>
+            </div>
+            <div class="alerts-list" id="alertsList">
+    <h3>Recent Usage Alerts</h3>
+    <p>Loading alerts...</p>
+</div>
+
+            <div class="form-card alert-settings">
+                <h3>Alert Preferences</h3>
+
+                <label class="toggle-row">
+                    <span>
+                        <strong>50% Usage Alert</strong>
+                        <small>Notify when half of data is used.</small>
+                    </span>
+                    <input type="checkbox" checked>
+                </label>
+
+                <label class="toggle-row">
+                    <span>
+                        <strong>80% Usage Alert</strong>
+                        <small>Notify when 80% of data is used.</small>
+                    </span>
+                    <input type="checkbox" checked>
+                </label>
+
+                <label class="toggle-row">
+                    <span>
+                        <strong>100% Usage Alert</strong>
+                        <small>Notify when data limit is reached.</small>
+                    </span>
+                    <input type="checkbox" checked>
+                </label>
+
+                <button class="primary-btn" id="saveAlerts">
+                    Save Preferences
+                </button>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 TeleConnect Customer Portal | Frontend Demo</p>
+        </footer>
+
+    </main>
+</div>
+
+<!-- TOAST MESSAGE -->
+<div id="toast" class="toast"></div>
+
+</body>
+</html>
